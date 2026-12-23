@@ -1,9 +1,7 @@
 //! Terminal UI colours, derived from the `aic map` themes so screenshots,
 //! SVG maps, and the TUI look like one product.
 //!
-//! The main background is left as the terminal's own (`Color::Reset`), so
-//! transparent and custom terminal backgrounds keep working; the theme
-//! background is only used to blend diff and selection tints.
+//! Explicit surfaces keep selection and diff tints legible across terminals.
 
 use ratatui::style::Color;
 
@@ -13,6 +11,9 @@ use crate::map::theme::{Theme, load_theme};
 pub struct Palette {
     pub name: String,
     pub dark: bool,
+    pub bg: Color,
+    pub surface: Color,
+    pub message: Color,
     pub fg: Color,
     pub bright: Color,
     pub muted: Color,
@@ -110,7 +111,7 @@ impl Builder {
     }
 }
 
-/// `auto` → github-dark or github-light from the terminal background
+/// `auto` → midnight or github-light from the terminal background
 /// (`COLORFGBG`), defaulting to dark.
 pub fn resolve_theme_name(configured: &str) -> String {
     if configured != "auto" {
@@ -119,7 +120,7 @@ pub fn resolve_theme_name(configured: &str) -> String {
     if terminal_is_light() {
         "github-light".to_owned()
     } else {
-        "github-dark".to_owned()
+        "midnight".to_owned()
     }
 }
 
@@ -143,7 +144,16 @@ pub fn palette_from(theme: &Theme, truecolor: bool) -> Palette {
     let b = Builder { truecolor };
     let dark = theme.variant.eq_ignore_ascii_case("dark");
     let background = hex(&theme.background);
-    let (add, del, warn, keyword, string, ty) = if dark {
+    let (add, del, warn, keyword, string, ty) = if theme.name == "Midnight" {
+        (
+            hex("#85e99e"),
+            hex("#ff849c"),
+            hex("#ffcb80"),
+            hex("#c4a3ff"),
+            hex("#80c5ff"),
+            hex("#ffcb80"),
+        )
+    } else if dark {
         (
             hex("#3fb950"),
             hex("#f85149"),
@@ -169,6 +179,9 @@ pub fn palette_from(theme: &Theme, truecolor: bool) -> Palette {
     Palette {
         name: theme.name.clone(),
         dark,
+        bg: b.color(background),
+        surface: b.color(hex(&theme.surface)),
+        message: b.color(blend(keyword, background, 0.085)),
         fg: b.color(primary),
         bright: b.color(blend(bright, primary, 0.6)),
         muted: b.color(hex(&theme.secondary_text)),
@@ -187,7 +200,7 @@ pub fn palette_from(theme: &Theme, truecolor: bool) -> Palette {
         string: b.color(string),
         comment: b.color(hex(&theme.tertiary_text)),
         ty: b.color(ty),
-        key_bg: b.color(hex(&theme.surface)),
+        key_bg: b.color(blend(primary, background, 0.16)),
     }
 }
 

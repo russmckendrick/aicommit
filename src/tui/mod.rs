@@ -211,7 +211,7 @@ mod tests {
             config: Config {
                 ai_provider: "test".to_owned(),
                 gitpush: false,
-                theme: "github-dark".to_owned(),
+                theme: "midnight".to_owned(),
                 icons: "unicode".to_owned(),
                 ..Config::default()
             },
@@ -253,17 +253,69 @@ mod tests {
         std::env::set_current_dir(previous).unwrap();
 
         println!("{wide}\n\n{narrow}\n\n{tiny}");
-        assert!(wide.contains("◇ aic · ● commit · ⎇ main"));
-        assert!(wide.contains("Staged · 1 file · 2 hunks"));
-        assert!(wide.contains("● lib.rs"));
-        assert!(wide.contains("✓ #1"));
-        assert!(wide.contains("Unstaged · 1 file"));
-        assert!(wide.contains("notes.md new"));
+        assert!(wide.contains(concat!("❯❯· aic v", env!("CARGO_PKG_VERSION"))));
+        assert!(wide.contains("⎇ main"));
+        assert!(wide.contains("1 file staged"));
+        assert!(wide.contains("2/3 hunks +2 −2"));
+        assert!(wide.contains("[✓] lib.rs"));
+        assert!(wide.contains("[✓] #1"));
+        assert!(wide.contains("[ ] notes.md new"));
+        assert!(wide.contains("✓ Ready"));
+        assert!(wide.contains("Commit 1 file"));
+        assert!(!wide.contains("value_35"));
         assert!(wide.contains("renamed_2"));
         assert!(wide.contains("feat: add generated commit message"));
-        assert!(wide.contains("space  stage"));
-        assert!(narrow.contains("Staged · 1 file"));
+        assert!(wide.contains("space  Unstage hunk"));
+        assert!(narrow.contains("1 file staged"));
         assert!(tiny.contains("Terminal too small"));
+    }
+
+    #[test]
+    fn checkbox_is_the_only_tree_click_that_changes_staging() {
+        use super::app::{Action, Hit};
+        use crossterm::event::{
+            KeyCode, KeyEvent, KeyModifiers, MouseButton, MouseEvent, MouseEventKind,
+        };
+        let _lock = cwd_test_lock().lock().unwrap_or_else(|e| e.into_inner());
+        let repo = repo();
+        let previous = std::env::current_dir().unwrap();
+        std::env::set_current_dir(repo.path()).unwrap();
+        let (tx, _rx) = mpsc::unbounded_channel();
+        let mut app = App::new(input(), tx).unwrap();
+        app.message.set_text("Draft");
+        let click = |app: &mut App, hit| {
+            let (rect, _) = app.hits.iter().find(|(_, h)| *h == hit).unwrap();
+            app.handle_mouse(MouseEvent {
+                kind: MouseEventKind::Down(MouseButton::Left),
+                column: rect.x,
+                row: rect.y,
+                modifiers: KeyModifiers::NONE,
+            });
+        };
+        render(&mut app, 120, 30);
+        click(&mut app, Hit::TreeRow(2));
+        click(&mut app, Hit::TreeRow(2));
+        let before = app.staged.hunk_ids();
+        click(&mut app, Hit::Checkbox(2));
+        let after = app.staged.hunk_ids();
+        let selected = app.selected;
+        let stale = render(&mut app, 60, 16);
+        app.run_action(Action::Commit);
+        let blocked = app.committing.is_none() && app.message_stale;
+        app.run_action(Action::Edit);
+        app.handle_key(KeyEvent::new(KeyCode::Char('s'), KeyModifiers::CONTROL));
+        let saved = !app.message_stale && app.committing.is_none();
+        app.run_action(Action::Help);
+        let help = render(&mut app, 60, 16);
+        std::env::set_current_dir(previous).unwrap();
+        assert_eq!(before.len(), 2);
+        assert_eq!(after, ["lib.rs#1"]);
+        assert_eq!(selected, 2);
+        assert!(stale.contains("Staging changed"), "{stale}");
+        assert!(stale.contains("Regenerate"));
+        assert!(!stale.contains("Commit 1 file"));
+        assert!(blocked && saved);
+        assert!(help.contains("Keyboard shortcuts"));
     }
 
     #[allow(clippy::await_holding_lock)]
@@ -285,19 +337,36 @@ mod tests {
         app.run_action(super::app::Action::StageAll);
         app.run_action(super::app::Action::Split);
         drain(&mut app, &mut rx).await;
-        if let Some(split) = app.split.as_mut() {
-            // Render after the reveal animation has finished.
-            split.appeared -= std::time::Duration::from_secs(2);
-        }
         let split = render(&mut app, 120, 30);
         let screen = app.screen;
+        use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+        for code in [
+            KeyCode::Char('e'),
+            KeyCode::Char('!'),
+            KeyCode::Esc,
+            KeyCode::Tab,
+            KeyCode::Left,
+            KeyCode::Enter,
+        ] {
+            app.handle_key(KeyEvent::new(code, KeyModifiers::NONE));
+        }
+        let review = render(&mut app, 80, 24);
+        let manual = &app.split.as_ref().unwrap().groups[0];
+        let preserved = manual.manual && manual.stale && manual.message.ends_with('!');
         std::env::set_current_dir(previous).unwrap();
 
         println!("{partial}\n\n{split}");
+        assert!(preserved);
+        assert!(app.committing.is_none());
+        assert!(review.contains("Hunks changed"), "{review}");
         assert_eq!(staged_after, vec!["lib.rs#1"]);
-        assert!(partial.contains("◐ lib.rs"));
+        assert!(partial.contains("[−] lib.rs"));
         assert_eq!(screen, Screen::Split);
-        assert!(split.contains("◇ aic · ⑂ split"));
+        assert!(split.contains(concat!(
+            "❯❯· aic v",
+            env!("CARGO_PKG_VERSION"),
+            " · ⑂ split"
+        )));
         assert!(split.contains("3 hunks · 2 files → 2 commits"));
         assert!(split.contains("1 Primary change"));
         assert!(split.contains("2 Follow-up change"));
@@ -343,8 +412,13 @@ mod tests {
 
         println!("{first_run}\n\n{after}");
         assert_eq!(app.screen, Screen::Settings);
-        assert!(first_run.contains("◇ aic · ⚙ settings"));
+        assert!(first_run.contains(concat!(
+            "❯❯· aic v",
+            env!("CARGO_PKG_VERSION"),
+            " · ⚙ settings"
+        )));
         assert!(first_run.contains("Welcome to aic."));
+        assert!(first_run.contains("Midnight · preview"));
         assert!(first_run.contains("▌ API key"));
         assert!(first_run.contains("not set"));
         assert!(first_run.contains("‹ ") || first_run.contains("openai"));

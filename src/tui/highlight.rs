@@ -234,6 +234,19 @@ fn expand_tabs(text: &str) -> String {
     text.replace('\t', "    ")
 }
 
+pub fn hunk_start(text: &str) -> Option<(usize, usize)> {
+    let mut parts = text.strip_prefix("@@ -")?.split_whitespace();
+    let old = parts.next()?.split(',').next()?.parse().ok()?;
+    let new = parts
+        .next()?
+        .strip_prefix('+')?
+        .split(',')
+        .next()?
+        .parse()
+        .ok()?;
+    Some((old, new))
+}
+
 /// Render hunk text (starting at its `@@` line) as styled lines.
 /// `emphasis` brightens the hunk (the selected one).
 pub fn hunk_lines(text: &str, path: &str, palette: &Palette, emphasis: bool) -> Vec<Line<'static>> {
@@ -276,10 +289,12 @@ pub fn hunk_lines(text: &str, path: &str, palette: &Palette, emphasis: bool) -> 
         }
     }
 
+    let mut numbers = None;
     raw.iter()
         .enumerate()
         .map(|(index, line)| match kinds[index] {
             Kind::Header => {
+                numbers = hunk_start(line);
                 let (range, rest) = split_hunk_header(line);
                 let mut spans = vec![Span::styled(
                     range,
@@ -292,7 +307,7 @@ pub fn hunk_lines(text: &str, path: &str, palette: &Palette, emphasis: bool) -> 
                 if !rest.is_empty() {
                     spans.push(Span::styled(rest, Style::default().fg(palette.muted)));
                 }
-                Line::from(spans)
+                Line::from(spans).style(Style::default().bg(palette.message))
             }
             Kind::Meta => Line::styled(line.to_string(), Style::default().fg(palette.faint)),
             kind => {
@@ -323,10 +338,27 @@ pub fn hunk_lines(text: &str, path: &str, palette: &Palette, emphasis: bool) -> 
                 let colors = syntax_colors(body, lang, palette, base);
                 let mut spans = vec![Span::styled(
                     format!("{sign} "),
-                    Style::default()
-                        .fg(sign_color)
-                        .bg(bg.unwrap_or(Color::Reset)),
+                    Style::default().fg(sign_color).bg(bg.unwrap_or(palette.bg)),
                 )];
+                if let Some((old, new)) = &mut numbers {
+                    let number = |n: &mut usize, visible: bool| {
+                        if !visible {
+                            return String::new();
+                        }
+                        let value = n.to_string();
+                        *n = n.saturating_add(1);
+                        value
+                    };
+                    let left = number(old, kind != Kind::Add);
+                    let right = number(new, kind != Kind::Del);
+                    spans.insert(
+                        0,
+                        Span::styled(
+                            format!("{left:>4} {right:>4}  "),
+                            Style::default().fg(palette.faint),
+                        ),
+                    );
+                }
                 let mut current = String::new();
                 let mut current_style: Option<Style> = None;
                 for (pos, ch) in body.iter().enumerate() {

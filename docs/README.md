@@ -17,8 +17,10 @@ This folder is the detailed documentation entry point for `aic`, the Rust CLI fo
 - [Testing](testing.md): run the verification suite.
 - [Roadmap](roadmap.md): see deferred v1 items.
 - [Plan - 0.1.0](plans/0.1.0.md): the plan behind 0.1.0, with what shipped and what is still open.
+- [Interactive TUI concept](plans/mockups/refresh.html) — open locally in a browser to try the proposed staging, split and push screens with sample data.
 - [Release Notes - Unreleased](releases/unreleased.md): upcoming changes not yet shipped in a tagged release.
-- [Release Notes - 0.1.2](releases/0.1.2.md): latest release notes.
+- [Release Notes - 1.0.0](releases/1.0.0.md): latest release notes.
+- [Release Notes - 0.1.2](releases/0.1.2.md): previous release notes.
 - [Release Notes - 0.1.1](releases/0.1.1.md): previous release notes.
 - [Release Notes - 0.1.0](releases/0.1.0.md): previous release notes.
 - [Release Notes - 0.0.10](releases/0.0.10.md): previous release notes.

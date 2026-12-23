@@ -124,13 +124,11 @@ pub enum AppEvent {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RowKind {
-    Section {
-        title: String,
-    },
     File {
         path: String,
         staged: bool,
         marker: FileMarker,
+        single: Option<(usize, usize)>,
     },
     Hunk {
         path: String,
@@ -138,12 +136,10 @@ pub enum RowKind {
         staged: bool,
         label: String,
         stats: (usize, usize),
+        line: usize,
     },
     Untracked {
         path: String,
-    },
-    Empty {
-        text: String,
     },
 }
 
@@ -186,6 +182,7 @@ pub struct GroupState {
     pub message: String,
     pub generating: bool,
     pub stale: bool,
+    pub manual: bool,
     pub gen_id: u64,
 }
 
@@ -200,7 +197,6 @@ pub struct SplitState {
     pub groups: Vec<GroupState>,
     pub col: usize,
     pub row: usize,
-    pub appeared: Instant,
     pub dirty_at: Option<Instant>,
     pub status: SplitStatus,
     pub plan_id: u64,
@@ -300,6 +296,9 @@ fn fuzzy_match(haystack: &str, needle: &str) -> bool {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Hit {
     TreeRow(usize),
+    Checkbox(usize),
+    Setting(usize),
+    Shortcut(KeyCode, KeyModifiers),
     Diff,
     Message,
     SplitCard(usize, usize),
@@ -325,11 +324,13 @@ pub struct App {
     pub generation: Gen,
     pub message_stale: bool,
     pub prompt_tokens: usize,
+    pub repo: String,
     pub branch: Option<String>,
     pub ticket: Option<String>,
     pub split: Option<SplitState>,
     pub palette_overlay: Option<PaletteState>,
     pub help: bool,
+    pub help_scroll: u16,
     pub toast: Option<(String, bool, Instant)>,
     pub hits: Vec<(Rect, Hit)>,
     pub started: Instant,
@@ -367,16 +368,22 @@ impl App {
             selected: 0,
             diff_scroll: 0,
             diff_height: 20,
-            message: TextEditor::default(),
+            message: TextEditor::new(""),
             streamed: String::new(),
             generation: Gen::Idle,
             message_stale: false,
             prompt_tokens: 0,
+            repo: git::repo_root()?
+                .file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned(),
             branch: git::current_branch(),
             ticket: git::ticket_from_branch(),
             split: None,
             palette_overlay: None,
             help: false,
+            help_scroll: 0,
             toast: None,
             hits: Vec::new(),
             started: Instant::now(),
@@ -435,9 +442,10 @@ impl App {
                 matches!(done.push, PushState::Running { .. })
                     || done.appeared.elapsed() < Duration::from_millis(900)
             })
-            || self.split.as_ref().is_some_and(|split| {
-                split.appeared.elapsed() < Duration::from_millis(900) || split.dirty_at.is_some()
-            })
+            || self
+                .split
+                .as_ref()
+                .is_some_and(|split| split.dirty_at.is_some())
     }
 
     // -----------------------------------------------------------------
@@ -446,20 +454,22 @@ impl App {
 
     pub fn reload(&mut self) -> anyhow::Result<()> {
         let previous = self.rows.get(self.selected).cloned();
-        let previous_hashes = self.staged.hunk_ids();
-        self.staged = git::staged_patch()?;
+        let staged = git::staged_patch()?;
+        let changed = self.staged != staged;
+        self.staged = staged;
         self.unstaged = git::unstaged_patch()?;
         self.untracked = git::untracked_files()?;
         self.staged_files = git::staged_files()?;
         self.rebuild_rows();
         self.restore_selection(previous);
-        if previous_hashes != self.staged.hunk_ids() {
+        if changed {
+            self.cancel_generation();
+            self.generation = Gen::Idle;
+            self.auto_generate_at = None;
             if !self.message.is_empty() {
                 self.message_stale = true;
-            } else if !self.staged.files.is_empty() && !self.is_generating() {
+            } else if !self.staged_files.is_empty() {
                 self.auto_generate_at = Some(Instant::now());
-            } else {
-                self.auto_generate_at = None;
             }
         }
         self.prompt_tokens = if self.staged_files.is_empty() {
@@ -474,103 +484,93 @@ impl App {
 
     fn rebuild_rows(&mut self) {
         let mut rows = Vec::new();
-        let staged_hunks: usize = self.staged.files.iter().map(|f| f.hunk_ids().len()).sum();
-        rows.push(RowKind::Section {
-            title: format!(
-                "Staged · {} · {}",
-                plural(self.staged.files.len(), "file"),
-                plural(staged_hunks, "hunk")
-            ),
-        });
-        if self.staged.files.is_empty() {
-            rows.push(RowKind::Empty {
-                text: "Nothing staged yet".to_owned(),
-            });
-        }
+        // Each path has one position, even when Git reports two patches for it.
+        let mut files = BTreeMap::new();
         for file in &self.staged.files {
-            let partial = self.unstaged.file(&file.path).is_some();
-            rows.push(RowKind::File {
-                path: file.path.clone(),
-                staged: true,
-                marker: if partial {
-                    FileMarker::Partial
-                } else {
-                    FileMarker::Full
-                },
-            });
-            push_hunk_rows(&mut rows, file, true);
-        }
-
-        let unstaged_count = self.unstaged.files.len() + self.untracked.len();
-        rows.push(RowKind::Section {
-            title: format!("Unstaged · {}", plural(unstaged_count, "file")),
-        });
-        if unstaged_count == 0 {
-            rows.push(RowKind::Empty {
-                text: "Working tree clean".to_owned(),
-            });
+            files.insert(&file.path, (Some(file), None));
         }
         for file in &self.unstaged.files {
-            rows.push(RowKind::File {
-                path: file.path.clone(),
-                staged: false,
-                marker: if self.staged.file(&file.path).is_some() {
-                    FileMarker::Partial
-                } else {
-                    FileMarker::Unstaged
-                },
-            });
-            push_hunk_rows(&mut rows, file, false);
+            files.entry(&file.path).or_default().1 = Some(file);
         }
         for path in &self.untracked {
-            rows.push(RowKind::Untracked { path: path.clone() });
+            files.entry(path).or_default();
+        }
+        for (path, (indexed, working)) in files {
+            let marker = match (indexed, working) {
+                (Some(_), Some(_)) => FileMarker::Partial,
+                (Some(_), None) => FileMarker::Full,
+                (None, Some(_)) => FileMarker::Unstaged,
+                (None, None) => {
+                    rows.push(RowKind::Untracked { path: path.clone() });
+                    continue;
+                }
+            };
+            rows.push(RowKind::File {
+                path: path.clone(),
+                staged: working.is_none(),
+                marker,
+                single: None,
+            });
+            let start = rows.len();
+            if let Some(file) = indexed {
+                push_hunk_rows(&mut rows, file, true);
+            }
+            if let Some(file) = working {
+                push_hunk_rows(&mut rows, file, false);
+            }
+            // A single hunk has the same staging action as its parent.
+            if let [RowKind::Hunk { stats, .. }] = &rows[start..] {
+                let stats = *stats;
+                rows.pop();
+                if let Some(RowKind::File { single, .. }) = rows.last_mut() {
+                    *single = Some(stats);
+                }
+                continue;
+            }
+            // Both patches have index coordinates: new side for staged, old for unstaged.
+            rows[start..].sort_by_key(|row| match row {
+                RowKind::Hunk { line, .. } => *line,
+                _ => 0,
+            });
         }
         self.rows = rows;
     }
 
     fn restore_selection(&mut self, previous: Option<RowKind>) {
-        let selectable =
-            |row: &RowKind| !matches!(row, RowKind::Section { .. } | RowKind::Empty { .. });
-        if let Some(previous) = previous {
-            if let Some(index) = self.rows.iter().position(|row| *row == previous) {
-                self.selected = index;
-                return;
-            }
-            // Same file, any row.
-            let path = row_path(&previous);
-            if let Some(index) = self
+        self.diff_scroll = 0;
+        let Some(old) = previous else {
+            self.selected = 0;
+            return;
+        };
+        let same_path = |row: &RowKind| row_path(row) == row_path(&old);
+        if let RowKind::Hunk { label, stats, .. } = &old {
+            let matches_hunk = |row: &RowKind| {
+                same_path(row)
+                    && matches!(row, RowKind::Hunk{label:l,stats:s,..} if l==label && s==stats)
+            };
+            if let Some((index, _)) = self
                 .rows
                 .iter()
-                .position(|row| selectable(row) && row_path(row) == path && path.is_some())
+                .enumerate()
+                .filter(|(_, row)| matches_hunk(row))
+                .min_by_key(|(index, _)| index.abs_diff(self.selected))
             {
                 self.selected = index;
                 return;
             }
         }
-        self.selected = self.selected.min(self.rows.len().saturating_sub(1));
-        if !self.rows.get(self.selected).is_some_and(selectable) {
-            self.selected = self.rows.iter().position(selectable).unwrap_or(0);
-        }
-        self.diff_scroll = 0;
+        self.selected = self
+            .rows
+            .iter()
+            .position(same_path)
+            .unwrap_or_else(|| self.selected.min(self.rows.len().saturating_sub(1)));
     }
 
     pub fn move_selection(&mut self, delta: isize) {
-        let selectable: Vec<usize> = self
-            .rows
-            .iter()
-            .enumerate()
-            .filter(|(_, row)| !matches!(row, RowKind::Section { .. } | RowKind::Empty { .. }))
-            .map(|(index, _)| index)
-            .collect();
-        if selectable.is_empty() {
-            return;
-        }
-        let current = selectable
-            .iter()
-            .position(|index| *index == self.selected)
-            .unwrap_or(0) as isize;
-        let next = (current + delta).clamp(0, selectable.len() as isize - 1) as usize;
-        self.selected = selectable[next];
+        self.selected = self
+            .selected
+            .saturating_add_signed(delta)
+            .min(self.rows.len().saturating_sub(1));
         self.diff_scroll = 0;
     }
 
@@ -600,7 +600,6 @@ impl App {
                 git::apply_to_index(&self.unstaged.patch_for(&ids))
             }
             RowKind::Untracked { path } => git::add_files(std::slice::from_ref(path)),
-            _ => return,
         };
         match result.and_then(|_| self.reload()) {
             Ok(()) => {}
@@ -695,6 +694,7 @@ impl App {
     pub fn cancel_generation(&mut self) {
         if let Gen::Running { handle, .. } = &self.generation {
             handle.abort();
+            self.message.set_text("");
             self.generation = Gen::Idle;
         }
     }
@@ -724,12 +724,13 @@ impl App {
                 .map_err(|error| error.to_string());
             let _ = tx.send(AppEvent::PlanDone(id, result));
         });
+        self.diff_scroll = 0;
+        self.cancel_generation();
         self.split = Some(SplitState {
             staged: plannable,
             groups: Vec::new(),
             col: 0,
             row: 0,
-            appeared: Instant::now(),
             dirty_at: None,
             status: SplitStatus::Planning {
                 started: Instant::now(),
@@ -747,7 +748,7 @@ impl App {
         };
         let mut jobs = Vec::new();
         for group in &mut split.groups {
-            if group.hunks.is_empty() || (only_stale && !group.stale) {
+            if group.manual || group.hunks.is_empty() || (only_stale && !group.stale) {
                 continue;
             }
             self.next_id += 1;
@@ -820,6 +821,7 @@ impl App {
                         self.needs_clear = true;
                     }
                     Err(error) => {
+                        self.message.set_text("");
                         self.generation = Gen::Failed(error);
                     }
                 }
@@ -842,11 +844,11 @@ impl App {
                                 message: String::new(),
                                 generating: false,
                                 stale: true,
+                                manual: false,
                                 gen_id: 0,
                             })
                             .collect();
                         split.status = SplitStatus::Ready;
-                        split.appeared = Instant::now();
                         self.generate_group_messages(true);
                     }
                     Err(error) => split.status = SplitStatus::Failed(error),
@@ -931,7 +933,18 @@ impl App {
             return;
         }
         if self.help {
-            self.help = false;
+            match key.code {
+                KeyCode::Down | KeyCode::Char('j') => {
+                    self.help_scroll = self.help_scroll.saturating_add(1)
+                }
+                KeyCode::Up | KeyCode::Char('k') => {
+                    self.help_scroll = self.help_scroll.saturating_sub(1)
+                }
+                _ => {
+                    self.help = false;
+                    self.help_scroll = 0;
+                }
+            }
             return;
         }
         if self.committing.is_some() {
@@ -942,7 +955,11 @@ impl App {
             self.handle_palette_key(key);
             return;
         }
-        if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('k') {
+        if self.screen == Screen::Commit
+            && self.focus == Focus::Tree
+            && key.modifiers.contains(KeyModifiers::CONTROL)
+            && key.code == KeyCode::Char('k')
+        {
             self.open_palette();
             return;
         }
@@ -983,11 +1000,6 @@ impl App {
                 let action = state.matches().get(state.selected).copied();
                 self.palette_overlay = None;
                 if let Some(action) = action {
-                    if self.screen != Screen::Commit {
-                        self.screen = Screen::Commit;
-                        self.split = None;
-                        self.settings = None;
-                    }
                     self.run_action(action);
                 }
             }
@@ -1000,6 +1012,7 @@ impl App {
             Action::Generate => self.start_generation(),
             Action::Edit => {
                 if !self.is_generating() {
+                    self.generation = Gen::Idle;
                     self.focus = Focus::Message;
                 }
             }
@@ -1046,6 +1059,13 @@ impl App {
         }
         if self.message.is_empty() {
             self.toast("Write or generate a message first (g)", true);
+            return;
+        }
+        if self.message_stale {
+            self.toast(
+                "Staging changed. Regenerate (g) or review the message (e).",
+                true,
+            );
             return;
         }
         let message = self.message.text();
@@ -1238,15 +1258,13 @@ impl App {
 
     fn handle_commit_key(&mut self, key: KeyEvent) {
         if self.focus == Focus::Message {
-            match key.code {
-                KeyCode::Esc | KeyCode::Tab => self.focus = Focus::Tree,
-                KeyCode::Char('s') if key.modifiers.contains(KeyModifiers::CONTROL) => {
-                    self.focus = Focus::Tree;
-                    self.commit();
-                }
-                _ => {
-                    self.message.handle_key(key);
-                }
+            if matches!(key.code, KeyCode::Esc | KeyCode::Tab)
+                || (key.code == KeyCode::Char('s') && key.modifiers.contains(KeyModifiers::CONTROL))
+            {
+                self.focus = Focus::Tree;
+                self.message_stale = false;
+            } else {
+                self.message.handle_key(key);
             }
             return;
         }
@@ -1290,6 +1308,7 @@ impl App {
                     let text = editor.text();
                     if let Some(group) = split.groups.get_mut(split.col) {
                         group.message = text;
+                        group.manual = true;
                         group.stale = false;
                     }
                     split.editing = None;
@@ -1299,6 +1318,17 @@ impl App {
                 }
             }
             return;
+        }
+        match key.code {
+            KeyCode::Char('J') | KeyCode::PageDown => {
+                self.diff_scroll = self.diff_scroll.saturating_add(self.diff_height / 2);
+                return;
+            }
+            KeyCode::Char('K') | KeyCode::PageUp => {
+                self.diff_scroll = self.diff_scroll.saturating_sub(self.diff_height / 2);
+                return;
+            }
+            _ => self.diff_scroll = 0,
         }
         match key.code {
             KeyCode::Esc | KeyCode::Char('q') => {
@@ -1342,6 +1372,7 @@ impl App {
                         message: String::new(),
                         generating: false,
                         stale: false,
+                        manual: false,
                         gen_id: 0,
                     });
                 }
@@ -1362,12 +1393,16 @@ impl App {
             }
             KeyCode::Char('r') => {
                 if let Some(group) = split.groups.get_mut(split.col) {
+                    group.manual = false;
                     group.stale = true;
                 }
                 self.generate_group_messages(true);
             }
             KeyCode::Char('e') => {
-                if let Some(group) = split.groups.get(split.col) {
+                if let Some(group) = split.groups.get_mut(split.col) {
+                    group.generating = false;
+                    group.gen_id = 0;
+                    group.manual = true;
                     split.editing = Some(TextEditor::new(&group.message));
                 }
             }
@@ -1520,6 +1555,17 @@ impl App {
         if !matches!(split.status, SplitStatus::Ready) {
             return;
         }
+        if let Some(i) = split
+            .groups
+            .iter()
+            .position(|g| g.manual && g.stale && !g.hunks.is_empty())
+        {
+            self.toast(
+                format!("Review commit {} with e or regenerate with r", i + 1),
+                true,
+            );
+            return;
+        }
         if split
             .groups
             .iter()
@@ -1581,6 +1627,9 @@ impl App {
     }
 
     pub fn handle_mouse(&mut self, mouse: MouseEvent) {
+        if self.help || self.palette_overlay.is_some() || self.committing.is_some() {
+            return;
+        }
         let position = Position::new(mouse.column, mouse.row);
         let hit = self
             .hits
@@ -1595,20 +1644,44 @@ impl App {
             MouseEventKind::ScrollUp if hit == Some(Hit::Diff) => {
                 self.diff_scroll = self.diff_scroll.saturating_sub(3)
             }
+            MouseEventKind::ScrollDown | MouseEventKind::ScrollUp
+                if self.screen == Screen::Settings
+                    && self.settings.as_ref().is_some_and(|s| s.editing.is_none()) =>
+            {
+                let code = if mouse.kind == MouseEventKind::ScrollDown {
+                    KeyCode::Down
+                } else {
+                    KeyCode::Up
+                };
+                self.handle_key(KeyEvent::new(code, KeyModifiers::NONE));
+            }
             MouseEventKind::ScrollDown if self.screen == Screen::Commit => self.move_selection(1),
             MouseEventKind::ScrollUp if self.screen == Screen::Commit => self.move_selection(-1),
             MouseEventKind::Down(MouseButton::Left) => match hit {
-                Some(Hit::TreeRow(index)) => {
-                    if self.selected == index {
-                        self.toggle_stage();
-                    } else {
-                        self.selected = index;
-                        self.diff_scroll = 0;
-                        self.focus = Focus::Tree;
+                Some(Hit::Setting(index)) => {
+                    if let Some(state) = self.settings.as_mut()
+                        && state.editing.is_none()
+                    {
+                        state.selected = index;
                     }
                 }
-                Some(Hit::Message) if !self.is_generating() => self.focus = Focus::Message,
+                Some(Hit::Shortcut(code, mods)) => self.handle_key(KeyEvent::new(code, mods)),
+                Some(Hit::TreeRow(index) | Hit::Checkbox(index))
+                    if self.screen == Screen::Commit =>
+                {
+                    self.selected = index;
+                    self.diff_scroll = 0;
+                    self.focus = Focus::Tree;
+                    if matches!(hit, Some(Hit::Checkbox(_))) {
+                        self.toggle_stage();
+                    }
+                }
+                Some(Hit::Message) if self.screen == Screen::Commit => {
+                    self.run_action(Action::Edit)
+                }
+                _ if self.split.as_ref().is_some_and(|s| s.editing.is_some()) => {}
                 Some(Hit::SplitCard(col, row)) => {
+                    self.diff_scroll = 0;
                     if let Some(split) = self.split.as_mut() {
                         split.col = col;
                         split.row = row;
@@ -1616,6 +1689,7 @@ impl App {
                     }
                 }
                 Some(Hit::SplitColumn(col)) => {
+                    self.diff_scroll = 0;
                     if let Some(split) = self.split.as_mut() {
                         split.col = col;
                         split.row = 0;
@@ -1684,7 +1758,6 @@ impl App {
                     .unwrap_or_default();
                 return Some((path.clone(), vec![content], None));
             }
-            _ => return None,
         };
         let source = if staged { &self.staged } else { &self.unstaged };
         let file = source.file(&path)?;
@@ -1786,24 +1859,17 @@ fn push_hunk_rows(rows: &mut Vec<RowKind>, file: &git::FileDiff, staged: bool) {
             staged,
             label,
             stats: super::highlight::hunk_stats(&text),
+            line: super::highlight::hunk_start(&text)
+                .map_or(0, |(old, new)| if staged { new } else { old }),
         });
     }
 }
 
-fn row_path(row: &RowKind) -> Option<&str> {
+fn row_path(row: &RowKind) -> &str {
     match row {
         RowKind::File { path, .. } | RowKind::Hunk { path, .. } | RowKind::Untracked { path } => {
-            Some(path)
+            path
         }
-        _ => None,
-    }
-}
-
-fn plural(count: usize, noun: &str) -> String {
-    if count == 1 {
-        format!("1 {noun}")
-    } else {
-        format!("{count} {noun}s")
     }
 }
 
@@ -1829,6 +1895,7 @@ pub fn move_hunk(split: &mut SplitState, target: usize) {
             message: String::new(),
             generating: false,
             stale: false,
+            manual: false,
             gen_id: 0,
         });
     }
@@ -1866,6 +1933,7 @@ mod tests {
             message: "m".to_owned(),
             generating: false,
             stale: false,
+            manual: false,
             gen_id: 0,
         };
         SplitState {
@@ -1873,7 +1941,6 @@ mod tests {
             groups: vec![group(&["a.rs#1", "a.rs#2"]), group(&["c.md#1"])],
             col: 0,
             row: 1,
-            appeared: Instant::now(),
             dirty_at: None,
             status: SplitStatus::Ready,
             plan_id: 1,

@@ -1,0 +1,19 @@
+name = "Midnight"
+variant = "dark"
+
+background = "#10131e"
+primary_text = "#e4eafa"
+secondary_text = "#a7b4ce"
+tertiary_text = "#909fbb"
+border = "#394159"
+surface = "#161b29"
+accent = "#66f5cf"
+accent_text = "#90ffe1"
+
+heat_stops = ["#161b29", "#80c5ff", "#ffcb80", "#ff849c"]
+activity_stops = ["#161b29", "#19414a", "#267267", "#47b998", "#66f5cf"]
+directory_palette = [
+    "#66f5cf", "#c4a3ff", "#80c5ff", "#ffcb80", "#ff849c",
+    "#85e99e", "#a2afff", "#75dfeb", "#fca98e", "#f1a5fc",
+    "#ade1ff", "#b4f4b5", "#f0dd95", "#ffa9c4", "#dcc2ff",
+]

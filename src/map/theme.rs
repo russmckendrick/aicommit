@@ -20,7 +20,7 @@ pub struct Theme {
     pub directory_palette: Vec<String>,
 }
 
-pub const DEFAULT_THEME: &str = "github-light";
+pub const DEFAULT_THEME: &str = "midnight";
 
 const THEME_SOURCES: &[(&str, &str)] = &[
     (
@@ -45,6 +45,7 @@ const THEME_SOURCES: &[(&str, &str)] = &[
     ),
     ("github-dark", include_str!("../../themes/github-dark.toml")),
     ("monokai", include_str!("../../themes/monokai.toml")),
+    ("midnight", include_str!("../../themes/midnight.toml")),
     ("dracula", include_str!("../../themes/dracula.toml")),
 ];
 
@@ -99,7 +100,7 @@ mod tests {
     #[test]
     fn loads_default_theme() {
         let theme = load_theme(DEFAULT_THEME).unwrap();
-        assert_eq!(theme.name, "GitHub Light");
+        assert_eq!(theme.name, "Midnight");
     }
 
     #[test]

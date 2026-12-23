@@ -5,7 +5,7 @@ use svg::Document;
 use super::{
     palette::directory_colour,
     svg_util::{
-        group, new_document, rect, rounded_rect, subtitle_text, text, title_text, truncate_to_width,
+        group, map_document, rect, rounded_rect, subtitle_text, text, title_text, truncate_to_width,
     },
     theme::Theme,
 };
@@ -26,7 +26,7 @@ const MIN_CIRCLE_SPACING: f64 = 52.0;
 /// Render a vertical zigzag timeline of commits, alternating left and right.
 pub fn render(commits: &[TimestampedCommit], label: Option<&str>, theme: &Theme) -> Document {
     let padding = 30.0;
-    let header_height = 50.0;
+    let header_height = 70.0;
     let centre_x = CARD_WIDTH + ARM_LENGTH + CIRCLE_RADIUS + padding + 10.0;
     let total_width = centre_x * 2.0;
 
@@ -80,13 +80,12 @@ pub fn render(commits: &[TimestampedCommit], label: Option<&str>, theme: &Theme)
     let legend_height = 40.0;
     let total_height = timeline_bottom + legend_height + padding;
 
-    let mut doc = new_document(total_width, total_height);
-    doc = doc.add(rect(0.0, 0.0, total_width, total_height, &theme.background));
+    let mut doc = map_document(total_width, total_height, padding, "aic map history", theme);
 
     let title = label.unwrap_or("Commit Timeline");
-    doc = doc.add(title_text(padding, padding + 18.0, title, theme));
+    doc = doc.add(title_text(padding + 60.0, padding + 18.0, title, theme));
     doc = doc.add(subtitle_text(
-        padding,
+        padding + 60.0,
         padding + 34.0,
         &format!("{} commits", commits.len()),
         theme,
@@ -231,7 +230,7 @@ fn render_commit(
     // --- Detail card ---
     let card_y = y;
     g = g.add(
-        rounded_rect(detail_x, card_y, CARD_WIDTH, card_h, &theme.surface, 5.0)
+        rounded_rect(detail_x, card_y, CARD_WIDTH, card_h, &theme.surface, 10.0)
             .set("stroke", theme.border.as_str())
             .set("stroke-width", 1),
     );

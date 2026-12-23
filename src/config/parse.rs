@@ -67,7 +67,7 @@ pub fn parse_headers(value: &str) -> Result<BTreeMap<String, String>> {
     })
 }
 
-/// `auto` picks github-dark or github-light from the terminal background;
+/// `auto` picks midnight or github-light from the terminal background;
 /// any `aic map` theme name is also accepted.
 pub fn normalize_theme(value: &str) -> Result<String> {
     let key = value.trim().to_lowercase().replace(' ', "-");

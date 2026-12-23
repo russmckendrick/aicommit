@@ -5,14 +5,14 @@ use svg::Document;
 
 use super::{
     palette::activity_colour,
-    svg_util::{new_document, rect, rounded_rect, subtitle_text, text, title_text},
+    svg_util::{map_document, rounded_rect, subtitle_text, text, title_text},
     theme::Theme,
 };
 
 /// Render a GitHub-style activity grid from commit dates.
 pub fn render(dates: &[String], label: Option<&str>, theme: &Theme) -> Document {
     let padding = 40.0;
-    let header_height = 60.0;
+    let header_height = 80.0;
     let cell_size = 14.0;
     let cell_gap = 3.0;
     let weeks: i64 = 52;
@@ -41,16 +41,21 @@ pub fn render(dates: &[String], label: Option<&str>, theme: &Theme) -> Document 
     let total_width = padding * 2.0 + day_labels_width + grid_width;
     let total_height = padding * 2.0 + header_height + grid_height + 60.0;
 
-    let mut doc = new_document(total_width, total_height);
-    doc = doc.add(rect(0.0, 0.0, total_width, total_height, &theme.background));
+    let mut doc = map_document(
+        total_width,
+        total_height,
+        padding,
+        "aic map activity",
+        theme,
+    );
 
     let title = label.unwrap_or("Activity Graph");
-    doc = doc.add(title_text(padding, padding + 20.0, title, theme));
+    doc = doc.add(title_text(padding + 60.0, padding + 20.0, title, theme));
 
     let total_commits: usize = counts.values().sum();
     let active_days = counts.len();
     doc = doc.add(subtitle_text(
-        padding,
+        padding + 60.0,
         padding + 38.0,
         &format!("{total_commits} commits across {active_days} active days"),
         theme,

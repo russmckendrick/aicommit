@@ -55,7 +55,7 @@ mod tests {
     #[test]
     fn default_config_uses_github_light() {
         let config = MapConfig::default();
-        assert_eq!(config.theme, "github-light");
+        assert_eq!(config.theme, "midnight");
         assert_eq!(config.history_commits, 20);
         assert_eq!(config.heat_commits, 50);
         assert_eq!(config.activity_commits, 500);
@@ -64,7 +64,7 @@ mod tests {
     #[test]
     fn load_from_missing_file_returns_defaults() {
         let config = MapConfig::load_from(Path::new("/nonexistent/.aicommit-map")).unwrap();
-        assert_eq!(config.theme, "github-light");
+        assert_eq!(config.theme, "midnight");
     }
 
     #[test]

@@ -5,7 +5,7 @@ use svg::Document;
 use super::{
     palette::heat_colour,
     svg_util::{
-        group, new_document, rect, rounded_rect, subtitle_text, text, title_text, truncate_to_width,
+        group, map_document, rounded_rect, subtitle_text, text, title_text, truncate_to_width,
     },
     theme::Theme,
 };
@@ -18,7 +18,7 @@ pub fn render(
     theme: &Theme,
 ) -> Document {
     let padding = 40.0;
-    let header_height = 60.0;
+    let header_height = 80.0;
     let row_height = 22.0;
     let bar_max_width = 500.0;
     let label_width = 340.0;
@@ -36,13 +36,12 @@ pub fn render(
     let total_width = padding * 2.0 + label_width + bar_max_width + count_width + 20.0;
     let total_height = map_height + header_height + padding * 2.0 + 40.0;
 
-    let mut doc = new_document(total_width, total_height);
-    doc = doc.add(rect(0.0, 0.0, total_width, total_height, &theme.background));
+    let mut doc = map_document(total_width, total_height, padding, "aic map heat", theme);
 
     let title = label.unwrap_or("Change Heatmap");
-    doc = doc.add(title_text(padding, padding + 20.0, title, theme));
+    doc = doc.add(title_text(padding + 60.0, padding + 20.0, title, theme));
     doc = doc.add(subtitle_text(
-        padding,
+        padding + 60.0,
         padding + 38.0,
         &format!(
             "Top {} files by modification frequency over {} commits",

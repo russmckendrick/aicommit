@@ -1,1010 +1,1357 @@
-<svg height="2098" viewBox="0 0 804 2098" width="804" xmlns="http://www.w3.org/2000/svg">
+<svg height="3165.3999999999996" viewBox="0 0 804 3165.3999999999996" width="804" xmlns="http://www.w3.org/2000/svg">
 <style>
-text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+text { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; } .title { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.7px; }
 </style>
-<rect fill="#ffffff" height="2098" width="804" x="0" y="0"/>
-<text fill="#1f2328" font-size="18" font-weight="bold" x="30" y="48">
+<rect fill="#ffffff" height="3165.3999999999996" rx="18" ry="18" width="804" x="0" y="0"/>
+<g transform="translate(30 26) scale(0.5)">
+<rect fill="#10131e" height="96" rx="20" ry="20" width="96" x="0" y="0"/>
+<path d="M12 24h16l18 24-18 24H12l18-24z" fill="#80c5ff"/>
+<path d="M39 24h16l18 24-18 24H39l18-24z" fill="#66f5cf"/>
+<circle cx="77" cy="69" fill="#c4a3ff" r="6"/>
+</g>
+<path d="M0 20 C60 -30, 86 78, 150 28 S245 62, 280 16" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 24 C60 -22, 86 74, 150 26 S245 58, 280 20" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 28 C60 -14, 86 70, 150 24 S245 54, 280 24" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 32 C60 -6, 86 66, 150 22 S245 50, 280 28" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 36 C60 2, 86 62, 150 20 S245 46, 280 32" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 40 C60 10, 86 58, 150 18 S245 42, 280 36" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 44 C60 18, 86 54, 150 16 S245 38, 280 40" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 48 C60 26, 86 50, 150 14 S245 34, 280 44" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<path d="M0 52 C60 34, 86 46, 150 12 S245 30, 280 48" fill="none" opacity="0.32" stroke="#0969da" transform="translate(314 23)"/>
+<text fill="#0969da" font-size="14" font-weight="bold" text-anchor="end" x="774" y="54">
+❯ aic map history
+</text>
+<text class="title" fill="#1f2328" font-size="22" font-weight="bold" x="90" y="48">
 Commit Timeline
 </text>
-<text fill="#8b949e" font-size="12" x="30" y="64">
+<text fill="#8b949e" font-size="12" x="90" y="64">
 20 commits
 </text>
-<rect fill="#d1d9e0" height="1804" rx="1.5" width="3" x="400.5" y="112"/>
+<rect fill="#d1d9e0" height="2851.3999999999996" rx="1.5" width="3" x="400.5" y="132"/>
 <g>
-<circle cx="402" cy="159.5" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="157.5">
-04/12
+<circle cx="402" cy="186" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="184">
+11/13
 </text>
-<text fill="#0969da" font-size="7" x="392" y="168.5">
+<text fill="#0969da" font-size="7" x="392" y="195">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="158.5"/>
-<circle cx="340" cy="159.5" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="90"/>
-<text fill="#0969da" font-size="8" x="50" y="110">
-842099b
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="185"/>
+<circle cx="340" cy="186" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="152" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="110"/>
+<text fill="#0969da" font-size="8" x="50" y="130">
+e7b6519
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="123">
-📝 docs(architecture): document the new m...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="143">
+📝 docs(release): publish 0.1.2 release notes
 </text>
-<text fill="#656d76" font-size="9" x="50" y="136">
-- Describe how `commands::map` groups the four
+<text fill="#656d76" font-size="9" x="50" y="156">
+- Bump the crate version to 0.1.2
 </text>
-<text fill="#656d76" font-size="9" x="50" y="149">
-visualization subcommands behind one module
+<text fill="#656d76" font-size="9" x="50" y="169">
+- Add docs/releases/0.1.2.md and list it as the
 </text>
-<text fill="#656d76" font-size="9" x="50" y="162">
-- Explain that `src/map/` now owns SVG rendering,
+<text fill="#656d76" font-size="9" x="50" y="182">
+latest release
 </text>
-<text fill="#656d76" font-size="9" x="50" y="175">
-layouts, palettes, and element helpers
+<text fill="#656d76" font-size="9" x="50" y="195">
+- Refresh Cargo.lock with the latest compatible
 </text>
-<text fill="#656d76" font-size="9" x="50" y="188">
-- Keep the architecture guide aligned with the
+<text fill="#656d76" font-size="9" x="50" y="208">
+transitive dependencies
 </text>
-<text fill="#656d76" font-size="9" x="50" y="201">
-current maintenance boundary rules
+<text fill="#656d76" font-size="9" x="50" y="221">
+Co-Authored-By: Claude Fable 5.2
 </text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="208"/>
+<text fill="#656d76" font-size="9" x="50" y="234">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="241"/>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="241"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="241"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="241"/>
 </g>
 <g>
-<circle cx="402" cy="242.9" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="240.9">
-04/12
+<circle cx="402" cy="290.2" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="288.2">
+11/13
 </text>
-<text fill="#0969da" font-size="7" x="392" y="251.9">
+<text fill="#0969da" font-size="7" x="392" y="299.2">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="241.9"/>
-<circle cx="464" cy="242.9" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="173.4"/>
-<text fill="#0969da" font-size="8" x="480" y="193.4">
-73548f7
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="289.2"/>
+<circle cx="464" cy="290.2" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="282" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="149.2"/>
+<text fill="#0969da" font-size="8" x="480" y="169.2">
+25e9ae7
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="206.4">
-📝 docs: document map visualizations and ...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="182.2">
+👷 build(windows): sign aic.exe and link the...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="219.4">
-- Add the new `aic map` command family to the
+<text fill="#656d76" font-size="9" x="480" y="195.2">
+- Link the C runtime statically for
 </text>
-<text fill="#656d76" font-size="9" x="480" y="232.4">
-architecture and usage docs.
+<text fill="#656d76" font-size="9" x="480" y="208.2">
+x86_64-pc-windows-msvc so aic.exe no
 </text>
-<text fill="#656d76" font-size="9" x="480" y="245.4">
-- Describe the SVG outputs for treemap, history,
+<text fill="#656d76" font-size="9" x="480" y="221.2">
+longer needs vcruntime140.dll from the Visual C++
 </text>
-<text fill="#656d76" font-size="9" x="480" y="258.4">
-heat, and activity visualizations.
+<text fill="#656d76" font-size="9" x="480" y="234.2">
+Redistributable
 </text>
-<text fill="#656d76" font-size="9" x="480" y="271.4">
-- Clarify history rendering details and note the
+<text fill="#656d76" font-size="9" x="480" y="247.2">
+- Sign the Windows release binary with the Certum
 </text>
-<text fill="#656d76" font-size="9" x="480" y="284.4">
-shared `-o` and `-n` flags.
+<text fill="#656d76" font-size="9" x="480" y="260.2">
+SimplySign certificate,
 </text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="291.4"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="291.4"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="291.4"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="291.4"/>
+<text fill="#656d76" font-size="9" x="480" y="273.2">
+using the login script shared with tokenuse; unset
+</text>
+<text fill="#656d76" font-size="9" x="480" y="286.2">
+secrets mean an
+</text>
+<text fill="#656d76" font-size="9" x="480" y="299.2">
+unsigned build
+</text>
+<text fill="#656d76" font-size="9" x="480" y="312.2">
+- Serialise SimplySign logins with a
+</text>
+<text fill="#656d76" font-size="9" x="480" y="325.2">
+certum-simplysign concurrency group
+</text>
+<text fill="#656d76" font-size="9" x="480" y="338.2">
+- Add a manual "Windows signing check" workflow to
+</text>
+<text fill="#656d76" font-size="9" x="480" y="351.2">
+test signing without
+</text>
+<text fill="#656d76" font-size="9" x="480" y="364.2">
+cutting a release
+</text>
+<text fill="#656d76" font-size="9" x="480" y="377.2">
+- Document the signing constraints in AGENTS.md
+</text>
+<text fill="#656d76" font-size="9" x="480" y="390.2">
+Co-Authored-By: Claude Fable 5.2
+</text>
+<text fill="#656d76" font-size="9" x="480" y="403.2">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#8250df" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="410.2"/>
+<rect fill="#0550ae" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="410.2"/>
+<rect fill="#0550ae" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="410.2"/>
+<rect fill="#0550ae" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="410.2"/>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="410.2"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="410.2"/>
 </g>
 <g>
-<circle cx="402" cy="318.5" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="316.5">
-04/12
+<circle cx="402" cy="451.59999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="449.59999999999997">
+11/13
 </text>
-<text fill="#0969da" font-size="7" x="392" y="327.5">
+<text fill="#0969da" font-size="7" x="392" y="460.59999999999997">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="317.5"/>
-<circle cx="340" cy="318.5" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="61" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="288"/>
-<text fill="#0969da" font-size="8" x="50" y="308">
-257aa1c
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="450.59999999999997"/>
+<circle cx="340" cy="451.59999999999997" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="204" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="349.59999999999997"/>
+<text fill="#0969da" font-size="8" x="50" y="369.59999999999997">
+2bc6bc6
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="321">
-✨ feat(timeline): improve vertical spacin...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="382.59999999999997">
+✨ feat(tui): skip the terminal UI on CI run...
 </text>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="328"/>
+<text fill="#656d76" font-size="9" x="50" y="395.59999999999997">
+- Detect Azure Pipelines (TF_BUILD), GitHub Actions
+</text>
+<text fill="#656d76" font-size="9" x="50" y="408.59999999999997">
+(GITHUB_ACTIONS), and
+</text>
+<text fill="#656d76" font-size="9" x="50" y="421.59999999999997">
+the generic CI variable; empty, 0, and false count
+</text>
+<text fill="#656d76" font-size="9" x="50" y="434.59999999999997">
+as off
+</text>
+<text fill="#656d76" font-size="9" x="50" y="447.59999999999997">
+- Plain `aic` uses the prompt flow there even when
+</text>
+<text fill="#656d76" font-size="9" x="50" y="460.59999999999997">
+a pseudo-terminal is
+</text>
+<text fill="#656d76" font-size="9" x="50" y="473.59999999999997">
+attached; `--tui` still opens the terminal UI
+</text>
+<text fill="#656d76" font-size="9" x="50" y="486.59999999999997">
+- Add unit tests for detection and document the
+</text>
+<text fill="#656d76" font-size="9" x="50" y="499.59999999999997">
+behaviour
+</text>
+<text fill="#656d76" font-size="9" x="50" y="512.5999999999999">
+Co-Authored-By: Claude Fable 5.2
+</text>
+<text fill="#656d76" font-size="9" x="50" y="525.5999999999999">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="532.5999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="532.5999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="532.5999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="532.5999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="387.9" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="385.9">
-04/12
+<circle cx="402" cy="570.0999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="568.0999999999999">
+11/13
 </text>
-<text fill="#0969da" font-size="7" x="392" y="396.9">
+<text fill="#0969da" font-size="7" x="392" y="579.0999999999999">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="386.9"/>
-<circle cx="464" cy="387.9" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="318.4"/>
-<text fill="#0969da" font-size="8" x="480" y="338.4">
-325a9dc
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="569.0999999999999"/>
+<circle cx="464" cy="570.0999999999999" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="165" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="487.5999999999999"/>
+<text fill="#0969da" font-size="8" x="480" y="507.5999999999999">
+e25a0f0
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="351.4">
-✨ feat(map): show commit bodies in the ti...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="520.5999999999999">
+📝 docs(release): publish 0.1.1 release notes
 </text>
-<text fill="#656d76" font-size="9" x="480" y="364.4">
-- Teach git stats parsing to capture commit bodies,
+<text fill="#656d76" font-size="9" x="480" y="533.5999999999999">
+- Bump the crate version to 0.1.1
 </text>
-<text fill="#656d76" font-size="9" x="480" y="377.4">
-including multiline messages
+<text fill="#656d76" font-size="9" x="480" y="546.5999999999999">
+- Move the unreleased notes into
 </text>
-<text fill="#656d76" font-size="9" x="480" y="390.4">
-- Reflow timeline cards to size themselves around
+<text fill="#656d76" font-size="9" x="480" y="559.5999999999999">
+docs/releases/0.1.1.md
 </text>
-<text fill="#656d76" font-size="9" x="480" y="403.4">
-subject, body, and file markers
+<text fill="#656d76" font-size="9" x="480" y="572.5999999999999">
+- Note that 0.1.0 was never published to WinGet
 </text>
-<text fill="#656d76" font-size="9" x="480" y="416.4">
-- Tighten the visual treatment with smaller type,
+<text fill="#656d76" font-size="9" x="480" y="585.5999999999999">
+- List 0.1.1 as the latest release in the docs
 </text>
-<text fill="#656d76" font-size="9" x="480" y="429.4">
-denser spacing, and updated legend layout
+<text fill="#656d76" font-size="9" x="480" y="598.5999999999999">
+index
 </text>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="436.4"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="436.4"/>
+<text fill="#656d76" font-size="9" x="480" y="611.5999999999999">
+Co-Authored-By: Claude Fable 5.2
+</text>
+<text fill="#656d76" font-size="9" x="480" y="624.5999999999999">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="631.5999999999999"/>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="631.5999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="631.5999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="631.5999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="631.5999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="479.09999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="477.09999999999997">
-04/12
+<circle cx="402" cy="694.0999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="692.0999999999999">
+11/13
 </text>
-<text fill="#0969da" font-size="7" x="392" y="488.09999999999997">
+<text fill="#0969da" font-size="7" x="392" y="703.0999999999999">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="478.09999999999997"/>
-<circle cx="340" cy="479.09999999999997" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="217" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="370.59999999999997"/>
-<text fill="#0969da" font-size="8" x="50" y="390.59999999999997">
-4714b31
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="693.0999999999999"/>
+<circle cx="340" cy="694.0999999999999" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="269" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="559.5999999999999"/>
+<text fill="#0969da" font-size="8" x="50" y="579.5999999999999">
+cddfa15
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="403.59999999999997">
-✨ feat(map): add SVG visualizations for r...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="592.5999999999999">
+✨ feat(git): support .aicignore and fix ign...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="416.59999999999997">
-- Introduce `aic map` with tree, history, heat, and
+<text fill="#656d76" font-size="9" x="50" y="605.5999999999999">
+- Fix every command failing with "failed to read
 </text>
-<text fill="#656d76" font-size="9" x="50" y="429.59999999999997">
-activity subcommands, each writing standalone SVG
+<text fill="#656d76" font-size="9" x="50" y="618.5999999999999">
+.aicommitignore" when
 </text>
-<text fill="#656d76" font-size="9" x="50" y="442.59999999999997">
-output.
+<text fill="#656d76" font-size="9" x="50" y="631.5999999999999">
+the file exists: GitignoreBuilder::add returns None
 </text>
-<text fill="#656d76" font-size="9" x="50" y="455.59999999999997">
-- Add shared git stats and rendering layers to turn
+<text fill="#656d76" font-size="9" x="50" y="644.5999999999999">
+on success, which
 </text>
-<text fill="#656d76" font-size="9" x="50" y="468.59999999999997">
-tracked files, churn, and timestamps into treemaps,
+<text fill="#656d76" font-size="9" x="50" y="657.5999999999999">
+Option::context treated as the error
 </text>
-<text fill="#656d76" font-size="9" x="50" y="481.59999999999997">
-timelines, heatmaps, and contribution grids.
+<text fill="#656d76" font-size="9" x="50" y="670.5999999999999">
+- Read .aicignore alongside .aicommitignore,
 </text>
-<text fill="#656d76" font-size="9" x="50" y="494.59999999999997">
-- Extend the CLI docs, help text, and roadmap so
+<text fill="#656d76" font-size="9" x="50" y="683.5999999999999">
+combining patterns when
 </text>
-<text fill="#656d76" font-size="9" x="50" y="507.59999999999997">
-the new visualization workflow is discoverable and
+<text fill="#656d76" font-size="9" x="50" y="696.5999999999999">
+both exist (.aicignore second, so its negations
 </text>
-<text fill="#656d76" font-size="9" x="50" y="520.5999999999999">
-maintainable.
+<text fill="#656d76" font-size="9" x="50" y="709.5999999999999">
+win)
 </text>
-<text fill="#656d76" font-size="9" x="50" y="533.5999999999999">
-- Teach commit scope detection about `src/map` and
+<text fill="#656d76" font-size="9" x="50" y="722.5999999999999">
+- Name the offending file in read and parse errors
 </text>
-<text fill="#656d76" font-size="9" x="50" y="546.5999999999999">
-add the `svg` dependency needed to render the
+<text fill="#656d76" font-size="9" x="50" y="735.5999999999999">
+- Add tests for each file on its own and for the
 </text>
-<text fill="#656d76" font-size="9" x="50" y="559.5999999999999">
-diagrams.
+<text fill="#656d76" font-size="9" x="50" y="748.5999999999999">
+combined case
 </text>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="566.5999999999999"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="566.5999999999999"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="566.5999999999999"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="566.5999999999999"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="194" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="206" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="218" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="230" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="242" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="254" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="266" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="278" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="290" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="302" y="566.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="314" y="566.5999999999999"/>
-<text fill="#8b949e" font-size="7" x="328" y="575.5999999999999">
-+1
+<text fill="#656d76" font-size="9" x="50" y="761.5999999999999">
+- Document both names and add unreleased release
 </text>
+<text fill="#656d76" font-size="9" x="50" y="774.5999999999999">
+notes
+</text>
+<text fill="#656d76" font-size="9" x="50" y="787.5999999999999">
+Co-Authored-By: Claude Fable 5.2
+</text>
+<text fill="#656d76" font-size="9" x="50" y="800.5999999999999">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="807.5999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="807.5999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="807.5999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="807.5999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="807.5999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="601.4999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="599.4999999999999">
-04/11
+<circle cx="402" cy="846.3999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="844.3999999999999">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="610.4999999999999">
+<text fill="#0969da" font-size="7" x="392" y="855.3999999999999">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="600.4999999999999"/>
-<circle cx="464" cy="601.4999999999999" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="531.9999999999999"/>
-<text fill="#0969da" font-size="8" x="480" y="551.9999999999999">
-849dc04
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="845.3999999999999"/>
+<circle cx="464" cy="846.3999999999999" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="178" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="757.3999999999999"/>
+<text fill="#0969da" font-size="8" x="480" y="777.3999999999999">
+55f8e1f
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="564.9999999999999">
-📝 docs(architecture): reflect folderized...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="790.3999999999999">
+📝 docs(release): publish 0.1.0 release notes
 </text>
-<text fill="#656d76" font-size="9" x="480" y="577.9999999999999">
-- Update the architecture guide to point at
+<text fill="#656d76" font-size="9" x="480" y="803.3999999999999">
+- Bump the crate version to 0.1.0 to match the
 </text>
-<text fill="#656d76" font-size="9" x="480" y="590.9999999999999">
-`src/generator/` instead of the old flat file
+<text fill="#656d76" font-size="9" x="480" y="816.3999999999999">
+tagged release.
 </text>
-<text fill="#656d76" font-size="9" x="480" y="603.9999999999999">
-- Clarify the module breakdown for generator and
+<text fill="#656d76" font-size="9" x="480" y="829.3999999999999">
+- Add the 0.1.0 changelog entry with upgrade notes
 </text>
-<text fill="#656d76" font-size="9" x="480" y="616.9999999999999">
-command-backed AI execution paths
+<text fill="#656d76" font-size="9" x="480" y="842.3999999999999">
+and mark it as the
 </text>
-<text fill="#656d76" font-size="9" x="480" y="629.9999999999999">
-- Keep the unreleased notes aligned with the
+<text fill="#656d76" font-size="9" x="480" y="855.3999999999999">
+latest release in the docs index.
 </text>
-<text fill="#656d76" font-size="9" x="480" y="642.9999999999999">
-current internal refactor layout
+<text fill="#656d76" font-size="9" x="480" y="868.3999999999999">
+- Reset the unreleased notes and record what
 </text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="649.9999999999999"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="649.9999999999999"/>
+<text fill="#656d76" font-size="9" x="480" y="881.3999999999999">
+shipped in the 0.1.0 plan.
+</text>
+<text fill="#656d76" font-size="9" x="480" y="894.3999999999999">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="480" y="907.3999999999999">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="914.3999999999999"/>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="914.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="914.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="914.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="914.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="914.3999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="690.0999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="688.0999999999999">
-04/11
+<circle cx="402" cy="959.6999999999998" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="957.6999999999998">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="699.0999999999999">
+<text fill="#0969da" font-size="7" x="392" y="968.6999999999998">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="689.0999999999999"/>
-<circle cx="340" cy="690.0999999999999" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="191" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="594.5999999999999"/>
-<text fill="#0969da" font-size="8" x="50" y="614.5999999999999">
-0c21af3
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="958.6999999999998"/>
+<circle cx="340" cy="959.6999999999998" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="243" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="838.1999999999998"/>
+<text fill="#0969da" font-size="8" x="50" y="858.1999999999998">
+67adeaa
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="627.5999999999999">
-✨ feat(ai): teach generators to chunk lar...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="871.1999999999998">
+🐛 fix(tui): keep default icons to glyphs ev...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="640.5999999999999">
-- Add a command-backed AI engine that shells out to
+<text fill="#656d76" font-size="9" x="50" y="884.1999999999998">
+The OpenAI and Claude logos need Nerd Fonts 3.5+,
 </text>
-<text fill="#656d76" font-size="9" x="50" y="653.5999999999999">
-Claude Code or Codex
+<text fill="#656d76" font-size="9" x="50" y="897.1999999999998">
+and terminals with
 </text>
-<text fill="#656d76" font-size="9" x="50" y="666.5999999999999">
-- Split oversized commit, PR, and split-plan
+<text fill="#656d76" font-size="9" x="50" y="910.1999999999998">
+older fonts or built-in symbols (Ghostty's default)
 </text>
-<text fill="#656d76" font-size="9" x="50" y="679.5999999999999">
-requests into chunk summaries, then synthesize one
+<text fill="#656d76" font-size="9" x="50" y="923.1999999999998">
+draw them as
 </text>
-<text fill="#656d76" font-size="9" x="50" y="692.5999999999999">
-final result
+<text fill="#656d76" font-size="9" x="50" y="936.1999999999998">
+replacement boxes.
 </text>
-<text fill="#656d76" font-size="9" x="50" y="705.5999999999999">
-- Harden command execution and split-plan parsing
+<text fill="#656d76" font-size="9" x="50" y="949.1999999999998">
+- AIC_ICONS=auto uses long-standing glyphs: a robot
 </text>
-<text fill="#656d76" font-size="9" x="50" y="718.5999999999999">
-with clearer errors and validation
+<text fill="#656d76" font-size="9" x="50" y="962.1999999999998">
+for OpenAI and
 </text>
-<text fill="#656d76" font-size="9" x="50" y="731.5999999999999">
-- Cover output sanitization, missing binaries,
+<text fill="#656d76" font-size="9" x="50" y="975.1999999999998">
+Codex, and ✻ for Anthropic and Claude Code
 </text>
-<text fill="#656d76" font-size="9" x="50" y="744.5999999999999">
-non-zero exits, and split-plan correctness with
+<text fill="#656d76" font-size="9" x="50" y="988.1999999999998">
+- AIC_ICONS=nerd opts in to the real OpenAI and
 </text>
-<text fill="#656d76" font-size="9" x="50" y="757.5999999999999">
-tests
+<text fill="#656d76" font-size="9" x="50" y="1001.1999999999998">
+Claude logos
 </text>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="764.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="764.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="764.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="764.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="764.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="764.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="764.5999999999999"/>
+<text fill="#656d76" font-size="9" x="50" y="1014.1999999999998">
+- document how to check whether a terminal can draw
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1027.1999999999998">
+them
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1040.1999999999998">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1053.1999999999998">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1060.1999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1060.1999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1060.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1060.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1060.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="1060.1999999999998"/>
 </g>
 <g>
-<circle cx="402" cy="802.0999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="800.0999999999999">
-04/11
+<circle cx="402" cy="1096.3999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1094.3999999999999">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="811.0999999999999">
+<text fill="#0969da" font-size="7" x="392" y="1105.3999999999999">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="801.0999999999999"/>
-<circle cx="464" cy="802.0999999999999" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="165" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="719.5999999999999"/>
-<text fill="#0969da" font-size="8" x="480" y="739.5999999999999">
-191a165
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1095.3999999999999"/>
+<circle cx="464" cy="1096.3999999999999" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="152" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1020.3999999999999"/>
+<text fill="#0969da" font-size="8" x="480" y="1040.3999999999999">
+daf7e43
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="752.5999999999999">
-♻️ refactor: split command and storage ...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1053.3999999999999">
+💄 style(tui): use real OpenAI and Claude lo...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="765.5999999999999">
-- Move commit split handling into dedicated flow,
+<text fill="#656d76" font-size="9" x="480" y="1066.3999999999999">
+Nerd Fonts 3.5 ships cod-openai and cod-claude, so
 </text>
-<text fill="#656d76" font-size="9" x="480" y="778.5999999999999">
-draft, and group submodules
+<text fill="#656d76" font-size="9" x="480" y="1079.3999999999999">
+OpenAI and Codex
 </text>
-<text fill="#656d76" font-size="9" x="480" y="791.5999999999999">
-- Extract push display and planning logic so remote
+<text fill="#656d76" font-size="9" x="480" y="1092.3999999999999">
+show the OpenAI logo and Anthropic and Claude Code
 </text>
-<text fill="#656d76" font-size="9" x="480" y="804.5999999999999">
-formatting stays testable
+<text fill="#656d76" font-size="9" x="480" y="1105.3999999999999">
+show the Claude
 </text>
-<text fill="#656d76" font-size="9" x="480" y="817.5999999999999">
-- Rename history persistence to `history_store` and
+<text fill="#656d76" font-size="9" x="480" y="1118.3999999999999">
+logo instead of a generic robot or asterisk.
 </text>
-<text fill="#656d76" font-size="9" x="480" y="830.5999999999999">
-update command callers
+<text fill="#656d76" font-size="9" x="480" y="1131.3999999999999">
+Co-Authored-By: Claude Opus 5.5
 </text>
-<text fill="#656d76" font-size="9" x="480" y="843.5999999999999">
-- Tighten config loading and git remote parsing
+<text fill="#656d76" font-size="9" x="480" y="1144.3999999999999">
+&lt;noreply@anthropic.com&gt;
 </text>
-<text fill="#656d76" font-size="9" x="480" y="856.5999999999999">
-behind clearer module boundaries
-</text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="576" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="588" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="600" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="612" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="624" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="636" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="648" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="660" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="672" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="684" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="696" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="708" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="720" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="732" y="863.5999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="744" y="863.5999999999999"/>
-<text fill="#8b949e" font-size="7" x="758" y="872.5999999999999">
-+1
-</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1151.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="1151.3999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="1151.3999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="898.4999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="896.4999999999999">
-04/11
+<circle cx="402" cy="1286.6999999999998" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1284.6999999999998">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="907.4999999999999">
+<text fill="#0969da" font-size="7" x="392" y="1295.6999999999998">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="897.4999999999999"/>
-<circle cx="340" cy="898.4999999999999" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="828.9999999999999"/>
-<text fill="#0969da" font-size="8" x="50" y="848.9999999999999">
-d3a99b9
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1285.6999999999998"/>
+<circle cx="340" cy="1286.6999999999998" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="399" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1087.1999999999998"/>
+<text fill="#0969da" font-size="8" x="50" y="1107.1999999999998">
+4b2d5ac
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="861.9999999999999">
-♻️ refactor: folderize command, config,...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1120.1999999999998">
+✨ feat(tui): commit and push inside the ter...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="874.9999999999999">
-- Split oversized modules into focused submodules
+<text fill="#656d76" font-size="9" x="50" y="1133.1999999999998">
+- c commits in the background and opens a result
 </text>
-<text fill="#656d76" font-size="9" x="50" y="887.9999999999999">
-while preserving the existing public paths
+<text fill="#656d76" font-size="9" x="50" y="1146.1999999999998">
+screen with the hash,
 </text>
-<text fill="#656d76" font-size="9" x="50" y="900.9999999999999">
-- Keep commit, history, config, git, and prompt
+<text fill="#656d76" font-size="9" x="50" y="1159.1999999999998">
+branch, line counts, and message, then offers to
 </text>
-<text fill="#656d76" font-size="9" x="50" y="913.9999999999999">
-behavior intact by re-exporting the same APIs
+<text fill="#656d76" font-size="9" x="50" y="1172.1999999999998">
+push to the remote
 </text>
-<text fill="#656d76" font-size="9" x="50" y="926.9999999999999">
-- Update the architecture docs and release notes to
+<text fill="#656d76" font-size="9" x="50" y="1185.1999999999998">
+(with its host icon), or to pick one of several
 </text>
-<text fill="#656d76" font-size="9" x="50" y="939.9999999999999">
-reflect the new module layout
+<text fill="#656d76" font-size="9" x="50" y="1198.1999999999998">
+remotes
 </text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="946.9999999999999"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="194" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="206" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="218" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="230" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="242" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="254" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="266" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="278" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="290" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="302" y="946.9999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="314" y="946.9999999999999"/>
-<text fill="#8b949e" font-size="7" x="328" y="955.9999999999999">
-+11
+<text fill="#656d76" font-size="9" x="50" y="1211.1999999999998">
+- a rejected push can be rebased and retried with
 </text>
+<text fill="#656d76" font-size="9" x="50" y="1224.1999999999998">
+r; hashes are
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1237.1999999999998">
+refreshed after the rebase
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1250.1999999999998">
+- split commits run inside the TUI with progress
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1263.1999999999998">
+and use the same
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1276.1999999999998">
+result screen; enter continues to the next commit
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1289.1999999999998">
+when changes remain
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1302.1999999999998">
+- the header shows upstream sync state, checked in
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1315.1999999999998">
+the background, so
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1328.1999999999998">
+being behind no longer stops the TUI from opening
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1341.1999999999998">
+- Nerd Font file, provider, and git icons by
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1354.1999999999998">
+default (AIC_ICONS=auto),
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1367.1999999999998">
+provider badges in brand colours, and
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1380.1999999999998">
+auto-generation after staging
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1393.1999999999998">
+- quiet commit, split, and push cores in
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1406.1999999999998">
+commands/commit/session.rs are
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1419.1999999999998">
+shared with the prompt flow; a session summary is
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1432.1999999999998">
+printed on exit
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1445.1999999999998">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1458.1999999999998">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1465.1999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1465.1999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="194" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="206" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="218" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="230" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="242" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="254" y="1465.1999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="266" y="1465.1999999999998"/>
 </g>
 <g>
-<circle cx="402" cy="981.8999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="979.8999999999999">
-04/11
+<circle cx="402" cy="1514.3999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1512.3999999999999">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="990.8999999999999">
+<text fill="#0969da" font-size="7" x="392" y="1523.3999999999999">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="980.8999999999999"/>
-<circle cx="464" cy="981.8999999999999" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="912.3999999999999"/>
-<text fill="#0969da" font-size="8" x="480" y="932.3999999999999">
-1363338
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1513.3999999999999"/>
+<circle cx="464" cy="1514.3999999999999" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="282" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1373.3999999999999"/>
+<text fill="#0969da" font-size="8" x="480" y="1393.3999999999999">
+0185946
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="945.3999999999999">
-🐛 fix(ai): make command tests portable a...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1406.3999999999999">
+🐛 fix(history): write history atomically an...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="958.3999999999999">
-- Split the test helper into a small command
+<text fill="#656d76" font-size="9" x="480" y="1419.3999999999999">
+Concurrent test runs wrote ~/.aicommit-history.json
 </text>
-<text fill="#656d76" font-size="9" x="480" y="971.3999999999999">
-descriptor instead of returning a raw path
+<text fill="#656d76" font-size="9" x="480" y="1432.3999999999999">
+at the same time and
 </text>
-<text fill="#656d76" font-size="9" x="480" y="984.3999999999999">
-- Run unix fixtures through `/bin/sh` so scripted
+<text fill="#656d76" font-size="9" x="480" y="1445.3999999999999">
+left trailing garbage, after which every commit
 </text>
-<text fill="#656d76" font-size="9" x="480" y="997.3999999999999">
-binaries execute the same way in tests
+<text fill="#656d76" font-size="9" x="480" y="1458.3999999999999">
+warned that history
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1010.3999999999999">
-- Keep windows fixtures as direct executables,
+<text fill="#656d76" font-size="9" x="480" y="1471.3999999999999">
+could not be parsed.
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1023.3999999999999">
-avoiding platform-specific test failures
+<text fill="#656d76" font-size="9" x="480" y="1484.3999999999999">
+- write history to a temp file and rename it into
 </text>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1030.3999999999999"/>
+<text fill="#656d76" font-size="9" x="480" y="1497.3999999999999">
+place
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1510.3999999999999">
+- read history that has trailing garbage after a
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1523.3999999999999">
+valid list, and move an
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1536.3999999999999">
+unreadable file aside instead of failing every
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1549.3999999999999">
+later save
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1562.3999999999999">
+- unit tests use a per-process temp history file;
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1575.3999999999999">
+CLI tests run aic with
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1588.3999999999999">
+a throwaway HOME and without inherited AIC_*
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1601.3999999999999">
+variables
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1614.3999999999999">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1627.3999999999999">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1634.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="1634.3999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="1634.3999999999999"/>
+<rect fill="#1a7f37" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="1634.3999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="1065.2999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1063.2999999999997">
-04/11
+<circle cx="402" cy="1684.8999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1682.8999999999999">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1074.2999999999997">
+<text fill="#0969da" font-size="7" x="392" y="1693.8999999999999">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1064.2999999999997"/>
-<circle cx="340" cy="1065.2999999999997" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="995.7999999999998"/>
-<text fill="#0969da" font-size="8" x="50" y="1015.7999999999998">
-2360927
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1683.8999999999999"/>
+<circle cx="340" cy="1684.8999999999999" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="295" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1537.3999999999999"/>
+<text fill="#0969da" font-size="8" x="50" y="1557.3999999999999">
+8837547
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1028.7999999999997">
-✨ feat(docs): document ollama support and...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1570.3999999999999">
+🐛 fix(config): store only non-default value...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1041.7999999999997">
-- Add Ollama as a first-class provider across the
+<text fill="#656d76" font-size="9" x="50" y="1583.3999999999999">
+Setup and config set wrote every key, freezing each
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1054.7999999999997">
-docs and configuration guidance
+<text fill="#656d76" font-size="9" x="50" y="1596.3999999999999">
+default at the
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1067.7999999999997">
-- Describe the new interactive split-commit flow,
+<text fill="#656d76" font-size="9" x="50" y="1609.3999999999999">
+value it had on the day they ran, so later default
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1080.7999999999997">
-including its limits and preview loop
+<text fill="#656d76" font-size="9" x="50" y="1622.3999999999999">
+changes (new models,
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1093.7999999999997">
-- Refresh architecture and roadmap notes so the new
+<text fill="#656d76" font-size="9" x="50" y="1635.3999999999999">
+the terminal UI default) never reached existing
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1106.7999999999997">
-provider and workflow are discoverable
+<text fill="#656d76" font-size="9" x="50" y="1648.3999999999999">
+users.
 </text>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="1113.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="1113.7999999999997"/>
-<rect fill="#1a7f37" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="194" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="206" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="218" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="230" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="242" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="254" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="266" y="1113.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="278" y="1113.7999999999997"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="290" y="1113.7999999999997"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="302" y="1113.7999999999997"/>
+<text fill="#656d76" font-size="9" x="50" y="1661.3999999999999">
+- write_global_config skips values equal to the
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1674.3999999999999">
+defaults, with the
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1687.3999999999999">
+model default following the configured provider
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1700.3999999999999">
+- a model still at the old provider's default
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1713.3999999999999">
+follows a provider change
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1726.3999999999999">
+on load, so an omitted model resolves to the
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1739.3999999999999">
+provider's default
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1752.3999999999999">
+- the file gets a header comment explaining that
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1765.3999999999999">
+left-out keys use the
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1778.3999999999999">
+built-in defaults
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1791.3999999999999">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="1804.3999999999999">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1811.3999999999999"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1811.3999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1811.3999999999999"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1811.3999999999999"/>
 </g>
 <g>
-<circle cx="402" cy="1151.2999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1149.2999999999997">
-04/11
+<circle cx="402" cy="1864.4999999999998" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1862.4999999999998">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1160.2999999999997">
+<text fill="#0969da" font-size="7" x="392" y="1873.4999999999998">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1150.2999999999997"/>
-<circle cx="464" cy="1151.2999999999997" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="165" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1068.7999999999997"/>
-<text fill="#0969da" font-size="8" x="480" y="1088.7999999999997">
-29654f9
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1863.4999999999998"/>
+<circle cx="464" cy="1864.4999999999998" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="321" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1703.9999999999998"/>
+<text fill="#0969da" font-size="8" x="480" y="1723.9999999999998">
+3a5af63
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1101.7999999999997">
-🔧 config: make helper scripts publish at...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1736.9999999999998">
+✨ feat(tui): make the terminal UI the defau...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1114.7999999999997">
-- Write temporary scripts first, then rename them
+<text fill="#656d76" font-size="9" x="480" y="1749.9999999999998">
+- plain aic opens the terminal UI in an interactive
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1127.7999999999997">
-into place to avoid partially initialized
+<text fill="#656d76" font-size="9" x="480" y="1762.9999999999998">
+terminal; -f/--fast
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1140.7999999999997">
-executables.
+<text fill="#656d76" font-size="9" x="480" y="1775.9999999999998">
+(or AIC_TUI=false) uses the quick prompt flow, and
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1153.7999999999997">
-- Factor executable-script creation into a shared
+<text fill="#656d76" font-size="9" x="480" y="1788.9999999999998">
+anything
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1166.7999999999997">
-helper so rebase/editor setup follows the same
+<text fill="#656d76" font-size="9" x="480" y="1801.9999999999998">
+non-interactive stays CLI
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1179.7999999999997">
-safer path.
+<text fill="#656d76" font-size="9" x="480" y="1814.9999999999998">
+- add a settings screen (,) for provider, model,
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1192.7999999999997">
-- Keep test fakes aligned with production behavior
+<text fill="#656d76" font-size="9" x="480" y="1827.9999999999998">
+API key, API URL,
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1205.7999999999997">
-by using the same atomic publish pattern.
+<text fill="#656d76" font-size="9" x="480" y="1840.9999999999998">
+message style, push, theme, and icons, saved to
 </text>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1212.7999999999997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="1212.7999999999997"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="1212.7999999999997"/>
+<text fill="#656d76" font-size="9" x="480" y="1853.9999999999998">
+~/.aicommit through
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1866.9999999999998">
+set_global_config
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1879.9999999999998">
+- open on settings with a welcome banner when no
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1892.9999999999998">
+API key is set,
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1905.9999999999998">
+instead of exiting with an error
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1918.9999999999998">
+- repaint fully after streaming, theme changes, and
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1931.9999999999998">
+resizes without
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1944.9999999999998">
+querying the cursor position, which fixes stray
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1957.9999999999998">
+characters left
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1970.9999999999998">
+behind by emoji
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1983.9999999999998">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="480" y="1996.9999999999998">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="2003.9999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="2003.9999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="2003.9999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="2003.9999999999998"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="576" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="588" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="600" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="612" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="624" y="2003.9999999999998"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="636" y="2003.9999999999998"/>
 </g>
 <g>
-<circle cx="402" cy="1252.8999999999996" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1250.8999999999996">
-04/11
+<circle cx="402" cy="2049.2999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2047.2999999999997">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1261.8999999999996">
+<text fill="#0969da" font-size="7" x="392" y="2058.2999999999997">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1251.8999999999996"/>
-<circle cx="340" cy="1252.8999999999996" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="191" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1157.3999999999996"/>
-<text fill="#0969da" font-size="8" x="50" y="1177.3999999999996">
-dc5707e
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="2048.2999999999997"/>
+<circle cx="340" cy="2049.2999999999997" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="243" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1927.7999999999997"/>
+<text fill="#0969da" font-size="8" x="50" y="1947.7999999999997">
+299b04f
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1190.3999999999996">
-✨ feat(cli): make `--yes` fully non-inter...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1960.7999999999997">
+⬆️ chore(config): update default models for...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1203.3999999999996">
-- Auto-stage all changed files when nothing is
+<text fill="#656d76" font-size="9" x="50" y="1973.7999999999997">
+- openai and azure-openai default to gpt-6-luna,
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1216.3999999999996">
-staged, so `--yes` no longer stalls on the staging
+<text fill="#656d76" font-size="9" x="50" y="1986.7999999999997">
+anthropic to
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1229.3999999999996">
-prompt
+<text fill="#656d76" font-size="9" x="50" y="1999.7999999999997">
+claude-sonnet-5-5, groq to openai/gpt-oss-20b
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1242.3999999999996">
-- Push automatically when exactly one remote is
+<text fill="#656d76" font-size="9" x="50" y="2012.7999999999997">
+(llama-3.1-8b-instant
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1255.3999999999996">
-configured, and fail clearly when multiple remotes
+<text fill="#656d76" font-size="9" x="50" y="2025.7999999999997">
+was retired), and ollama to gpt-oss:20b
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1268.3999999999996">
-would require a guess
+<text fill="#656d76" font-size="9" x="50" y="2038.7999999999997">
+- refresh the suggested model lists and treat gpt-6
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1281.3999999999996">
-- Default the interactive single-remote push prompt
+<text fill="#656d76" font-size="9" x="50" y="2051.7999999999997">
+as a reasoning model
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1294.3999999999996">
-to `Yes` and update the help/config docs to match
+<text fill="#656d76" font-size="9" x="50" y="2064.7999999999997">
+- --provider still swaps the model when the
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1307.3999999999996">
-- Cover the new staging and push flows with unit
+<text fill="#656d76" font-size="9" x="50" y="2077.7999999999997">
+configured one is any
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1320.3999999999996">
-and CLI tests
+<text fill="#656d76" font-size="9" x="50" y="2090.7999999999997">
+current or earlier default
 </text>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1327.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1327.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1327.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1327.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1327.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="1327.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="1327.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="1327.3999999999996"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="1327.3999999999996"/>
+<text fill="#656d76" font-size="9" x="50" y="2103.7999999999997">
+- isolate the models CLI tests from the real home
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2116.7999999999997">
+directory cache
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2129.7999999999997">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2142.7999999999997">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="2149.7999999999997"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="2149.7999999999997"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="2149.7999999999997"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="2149.7999999999997"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="2149.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="2149.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="2149.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="2149.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="2149.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="2149.7999999999997"/>
+<rect fill="#1a7f37" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="2149.7999999999997"/>
 </g>
 <g>
-<circle cx="402" cy="1364.8999999999996" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1362.8999999999996">
-04/11
+<circle cx="402" cy="2179.4999999999995" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2177.4999999999995">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1373.8999999999996">
+<text fill="#0969da" font-size="7" x="392" y="2188.4999999999995">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1363.8999999999996"/>
-<circle cx="464" cy="1364.8999999999996" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="165" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1282.3999999999996"/>
-<text fill="#0969da" font-size="8" x="480" y="1302.3999999999996">
-a769374
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="2178.4999999999995"/>
+<circle cx="464" cy="2179.4999999999995" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="87" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="2135.9999999999995"/>
+<text fill="#0969da" font-size="8" x="480" y="2155.9999999999995">
+b2f0dab
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1315.3999999999996">
-✨ feat(ai): add anthropic and groq provid...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="2168.9999999999995">
+📝 docs: add vhs demo tapes and record 0.1.0...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1328.3999999999996">
-- Teach the engine registry, config, and model
+<text fill="#656d76" font-size="9" x="480" y="2181.9999999999995">
+Co-Authored-By: Claude Opus 5.5
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1341.3999999999996">
-listing paths about two new hosted providers
+<text fill="#656d76" font-size="9" x="480" y="2194.9999999999995">
+&lt;noreply@anthropic.com&gt;
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1354.3999999999996">
-- Add an Anthropic Messages API implementation and
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1367.3999999999996">
-Groq OpenAI-compatible defaults
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1380.3999999999996">
-- Refresh docs, help text, and release notes so
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1393.3999999999996">
-setup and overrides match the new providers
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1406.3999999999996">
-- Expand tests to cover provider selection, model
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1419.3999999999996">
-discovery, and request formatting
-</text>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="1426.3999999999996"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="1426.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="576" y="1426.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="588" y="1426.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="600" y="1426.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="612" y="1426.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="624" y="1426.3999999999996"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="636" y="1426.3999999999996"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="648" y="1426.3999999999996"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="660" y="1426.3999999999996"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="2201.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="2201.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="2201.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="2201.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="2201.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="2201.9999999999995"/>
 </g>
 <g>
-<circle cx="402" cy="1461.2999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1459.2999999999997">
-04/11
+<circle cx="402" cy="2265.7999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2263.7999999999997">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1470.2999999999997">
+<text fill="#0969da" font-size="7" x="392" y="2274.7999999999997">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1460.2999999999997"/>
-<circle cx="340" cy="1461.2999999999997" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1391.7999999999997"/>
-<text fill="#0969da" font-size="8" x="50" y="1411.7999999999997">
-93da9fb
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="2264.7999999999997"/>
+<circle cx="340" cy="2265.7999999999997" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="178" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="2176.7999999999997"/>
+<text fill="#0969da" font-size="8" x="50" y="2196.7999999999997">
+44b647c
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1424.7999999999997">
-✨ feat(windows): automate WinGet updates ...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="2209.7999999999997">
+✨ feat(prompt): match the repository's exis...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1437.7999999999997">
-- Add a release-driven workflow that submits new
+<text fill="#656d76" font-size="9" x="50" y="2222.7999999999997">
+- infer scopes in use, description casing, trailing
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1450.7999999999997">
-Windows builds to winget-pkgs
+<text fill="#656d76" font-size="9" x="50" y="2235.7999999999997">
+full stops, and
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1463.7999999999997">
-- Wait for the release asset to land and skip
+<text fill="#656d76" font-size="9" x="50" y="2248.7999999999997">
+typical subject length from the last 50 non-merge
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1476.7999999999997">
-cleanly until the package exists
+<text fill="#656d76" font-size="9" x="50" y="2261.7999999999997">
+subjects
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1489.7999999999997">
-- Document WinGet as the recommended Windows
+<text fill="#656d76" font-size="9" x="50" y="2274.7999999999997">
+- feed it into a new {{repo_style}} placeholder in
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1502.7999999999997">
-install path, with direct downloads as fallback
+<text fill="#656d76" font-size="9" x="50" y="2287.7999999999997">
+commit-system.md
 </text>
-<rect fill="#8250df" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1509.7999999999997"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1509.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1509.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1509.7999999999997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1509.7999999999997"/>
+<text fill="#656d76" font-size="9" x="50" y="2300.7999999999997">
+- add AIC_REPO_STYLE (default true) to turn it off
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2313.7999999999997">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2326.7999999999997">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="2333.7999999999997"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="2333.7999999999997"/>
+<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="2333.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="2333.7999999999997"/>
 </g>
 <g>
-<circle cx="402" cy="1547.2999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1545.2999999999997">
-04/11
+<circle cx="402" cy="2363.4999999999995" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2361.4999999999995">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1556.2999999999997">
+<text fill="#0969da" font-size="7" x="392" y="2372.4999999999995">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1546.2999999999997"/>
-<circle cx="464" cy="1547.2999999999997" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="165" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1464.7999999999997"/>
-<text fill="#0969da" font-size="8" x="480" y="1484.7999999999997">
-49bc2ef
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="2362.4999999999995"/>
+<circle cx="464" cy="2363.4999999999995" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="87" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="2319.9999999999995"/>
+<text fill="#0969da" font-size="8" x="480" y="2339.9999999999995">
+a71117e
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1497.7999999999997">
-📝 docs(release): document PR draft gener...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="2352.9999999999995">
+📝 docs: document the terminal UI, streaming...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1510.7999999999997">
-- Describe the new `aic pr` flow for generating PR
+<text fill="#656d76" font-size="9" x="480" y="2365.9999999999995">
+Co-Authored-By: Claude Opus 5.5
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1523.7999999999997">
-titles and Markdown descriptions from branch
+<text fill="#656d76" font-size="9" x="480" y="2378.9999999999995">
+&lt;noreply@anthropic.com&gt;
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1536.7999999999997">
-history and diffs
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1549.7999999999997">
-- Spell out base-branch detection, interactive
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1562.7999999999997">
-editing, provider overrides, and history
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1575.7999999999997">
-persistence
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1588.7999999999997">
-- Add the release-note caveat that PR drafting is
-</text>
-<text fill="#656d76" font-size="9" x="480" y="1601.7999999999997">
-generation-only and does not call Git hosting APIs
-</text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1608.7999999999997"/>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="2385.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="2385.9999999999995"/>
 </g>
 <g>
-<circle cx="402" cy="1644.9999999999998" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1642.9999999999998">
-04/11
+<circle cx="402" cy="2527.7999999999997" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2525.7999999999997">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1653.9999999999998">
+<text fill="#0969da" font-size="7" x="392" y="2536.7999999999997">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1643.9999999999998"/>
-<circle cx="340" cy="1644.9999999999998" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="152" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1568.9999999999998"/>
-<text fill="#0969da" font-size="8" x="50" y="1588.9999999999998">
-0fe180b
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="2526.7999999999997"/>
+<circle cx="340" cy="2527.7999999999997" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="334" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="2360.7999999999997"/>
+<text fill="#0969da" font-size="8" x="50" y="2380.7999999999997">
+7642b48
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1601.9999999999998">
-📝 docs(release): document the new stagin...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="2393.7999999999997">
+✨ feat(tui): add an interactive terminal UI...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1614.9999999999998">
-- Clarify that `aic` now offers an explicit
+<text fill="#656d76" font-size="9" x="50" y="2406.7999999999997">
+- aic --tui (or AIC_TUI=true) opens a ratatui UI:
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1627.9999999999998">
-no-stage menu with stage-all, picker, and cancel
+<text fill="#656d76" font-size="9" x="50" y="2419.7999999999997">
+hunk-level staging
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1640.9999999999998">
-paths.
+<text fill="#656d76" font-size="9" x="50" y="2432.7999999999997">
+tree, syntax-highlighted diff with word-level
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1653.9999999999998">
-- Refresh the docs index, roadmap, and release
+<text fill="#656d76" font-size="9" x="50" y="2445.7999999999997">
+changes, and a message
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1666.9999999999998">
-notes so the new workflow is easy to find.
+<text fill="#656d76" font-size="9" x="50" y="2458.7999999999997">
+panel that streams the generated message
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1679.9999999999998">
-- Bump the package version and note the interactive
+<text fill="#656d76" font-size="9" x="50" y="2471.7999999999997">
+- split screen shows proposed commits as columns;
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1692.9999999999998">
-staging improvement for the 0.0.5 release.
+<text fill="#656d76" font-size="9" x="50" y="2484.7999999999997">
+move hunks between
 </text>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1699.9999999999998"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1699.9999999999998"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1699.9999999999998"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1699.9999999999998"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1699.9999999999998"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="1699.9999999999998"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="1699.9999999999998"/>
+<text fill="#656d76" font-size="9" x="50" y="2497.7999999999997">
+them by keyboard or mouse drag, and stale messages
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2510.7999999999997">
+regenerate
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2523.7999999999997">
+- command palette, help overlay, live theme
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2536.7999999999997">
+switching, toasts, and a
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2549.7999999999997">
+responsive layout with a too-small fallback
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2562.7999999999997">
+- themes come from the aic map palette (AIC_THEME),
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2575.7999999999997">
+with 256-colour
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2588.7999999999997">
+fallback; AIC_ICONS=nerd switches to Nerd Font
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2601.7999999999997">
+glyphs
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2614.7999999999997">
+- the TUI returns an outcome and the existing
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2627.7999999999997">
+commit, split, history,
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2640.7999999999997">
+and push code performs it
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2653.7999999999997">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2666.7999999999997">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="2673.7999999999997"/>
+<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="194" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="206" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="218" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="230" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="242" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="254" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="266" y="2673.7999999999997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="278" y="2673.7999999999997"/>
 </g>
 <g>
-<circle cx="402" cy="1734.8999999999999" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1732.8999999999999">
-04/11
+<circle cx="402" cy="2720.3999999999996" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2718.3999999999996">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1743.8999999999999">
+<text fill="#0969da" font-size="7" x="392" y="2729.3999999999996">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1733.8999999999999"/>
-<circle cx="464" cy="1734.8999999999999" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="139" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1665.3999999999999"/>
-<text fill="#0969da" font-size="8" x="480" y="1685.3999999999999">
-69cf50d
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="2719.3999999999996"/>
+<circle cx="464" cy="2720.3999999999996" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="256" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="2592.3999999999996"/>
+<text fill="#0969da" font-size="8" x="480" y="2612.3999999999996">
+88114bc
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1698.3999999999999">
-✨ feat(cli): make unstaged commit staging...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="2625.3999999999996">
+✨ feat(commit): split staged changes by hun...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1711.3999999999999">
-- Replace the yes/no staging prompt with a menu
+<text fill="#656d76" font-size="9" x="480" y="2638.3999999999996">
+- parse the staged diff into files and hunks with
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1724.3999999999999">
-that can stage everything, pick files, or cancel
+<text fill="#656d76" font-size="9" x="480" y="2651.3999999999996">
+stable path#n IDs
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1737.3999999999999">
-- Split staging decisions into small testable steps
+<text fill="#656d76" font-size="9" x="480" y="2664.3999999999996">
+(src/git/diff.rs) and build patches from any subset
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1750.3999999999999">
-so the flow is easier to reason about
+<text fill="#656d76" font-size="9" x="480" y="2677.3999999999996">
+of hunks
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1763.3999999999999">
-- Update the usage guide to match the new
+<text fill="#656d76" font-size="9" x="480" y="2690.3999999999996">
+- the split prompt and parser use hunk IDs, and
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1776.3999999999999">
-interactive behavior
+<text fill="#656d76" font-size="9" x="480" y="2703.3999999999996">
+still accept the old
 </text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1783.3999999999999"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="1783.3999999999999"/>
+<text fill="#656d76" font-size="9" x="480" y="2716.3999999999996">
+file-based reply
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2729.3999999999996">
+- create split commits from an index snapshot with
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2742.3999999999996">
+git apply --cached,
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2755.3999999999996">
+so the working tree is never touched and partially
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2768.3999999999996">
+staged files can
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2781.3999999999996">
+be split; restore the snapshot if a commit fails
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2794.3999999999996">
+part-way
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2807.3999999999996">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="480" y="2820.3999999999996">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="2827.3999999999996"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="2827.3999999999996"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="2827.3999999999996"/>
+<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="576" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="588" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="600" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="612" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="624" y="2827.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="636" y="2827.3999999999996"/>
 </g>
 <g>
-<circle cx="402" cy="1819.6" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1817.6">
-04/11
+<circle cx="402" cy="2867.4999999999995" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2865.4999999999995">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1828.6">
+<text fill="#0969da" font-size="7" x="392" y="2876.4999999999995">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="1818.6"/>
-<circle cx="340" cy="1819.6" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="152" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="1743.6"/>
-<text fill="#0969da" font-size="8" x="50" y="1763.6">
-f439d52
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="340" y="2866.4999999999995"/>
+<circle cx="340" cy="2867.4999999999995" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="191" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="40" y="2771.9999999999995"/>
+<text fill="#0969da" font-size="8" x="50" y="2791.9999999999995">
+43f841b
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="1776.6">
-📝 docs: document the richer CLI help sur...
+<text fill="#1f2328" font-size="10" font-weight="600" x="50" y="2804.9999999999995">
+✨ feat(cli): add --json and --quiet output ...
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1789.6">
-- Add the new 0.0.5 release notes and update the
+<text fill="#656d76" font-size="9" x="50" y="2817.9999999999995">
+- stdout carries only the result; the ui layer
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1802.6">
-docs index to point readers at it first
+<text fill="#656d76" font-size="9" x="50" y="2830.9999999999995">
+suppresses cards and
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1815.6">
-- Show how to use `--help` on top-level and nested
+<text fill="#656d76" font-size="9" x="50" y="2843.9999999999995">
+spinners and refuses interactive prompts in machine
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1828.6">
-commands for quicker terminal reference
+<text fill="#656d76" font-size="9" x="50" y="2856.9999999999995">
+mode
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1841.6">
-- Explain that config and completion copy now come
+<text fill="#656d76" font-size="9" x="50" y="2869.9999999999995">
+- aic commits only with --yes and reports the full
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1854.6">
-from the same shared metadata, so wording stays
+<text fill="#656d76" font-size="9" x="50" y="2882.9999999999995">
+hash in JSON
 </text>
-<text fill="#656d76" font-size="9" x="50" y="1867.6">
-aligned
+<text fill="#656d76" font-size="9" x="50" y="2895.9999999999995">
+- document the versioned schema in
 </text>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="1874.6"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="1874.6"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="1874.6"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="1874.6"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="1874.6"/>
+<text fill="#656d76" font-size="9" x="50" y="2908.9999999999995">
+docs/automation.md
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2921.9999999999995">
+Co-Authored-By: Claude Opus 5.5
+</text>
+<text fill="#656d76" font-size="9" x="50" y="2934.9999999999995">
+&lt;noreply@anthropic.com&gt;
+</text>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="50" y="2941.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="62" y="2941.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="74" y="2941.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="86" y="2941.9999999999995"/>
+<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="98" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="110" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="122" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="134" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="146" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="158" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="170" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="182" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="194" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="206" y="2941.9999999999995"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="218" y="2941.9999999999995"/>
+<rect fill="#1a7f37" height="9" opacity="0.9" rx="2" ry="2" width="9" x="230" y="2941.9999999999995"/>
 </g>
 <g>
-<circle cx="402" cy="1916" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
-<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="1914">
-04/11
+<circle cx="402" cy="2983.3999999999996" fill="#f6f8fa" r="22" stroke="#0969da" stroke-width="2"/>
+<text fill="#0550ae" font-size="8" font-weight="600" x="391" y="2981.3999999999996">
+11/08
 </text>
-<text fill="#0969da" font-size="7" x="392" y="1925">
+<text fill="#0969da" font-size="7" x="392" y="2992.3999999999996">
 2026
 </text>
-<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="1915"/>
-<circle cx="464" cy="1916" fill="#0969da" r="3"/>
-<rect fill="#f6f8fa" height="204" rx="5" ry="5" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="1814"/>
-<text fill="#0969da" font-size="8" x="480" y="1834">
-ee2bbe5
+<rect fill="#d1d9e0" height="2" rx="1" width="40" x="424" y="2982.3999999999996"/>
+<circle cx="464" cy="2983.3999999999996" fill="#0969da" r="3"/>
+<rect fill="#f6f8fa" height="204" rx="10" ry="10" stroke="#d1d9e0" stroke-width="1" width="300" x="470" y="2881.3999999999996"/>
+<text fill="#0969da" font-size="8" x="480" y="2901.3999999999996">
+f1ab158
 </text>
-<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="1847">
-✨ feat(cli): add PR draft generation work...
+<text fill="#1f2328" font-size="10" font-weight="600" x="480" y="2914.3999999999996">
+✨ feat(ai): stream completions from openai-...
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1860">
-- Add a new `aic pr` command that drafts a PR title
+<text fill="#656d76" font-size="9" x="480" y="2927.3999999999996">
+- add AiEngine::complete_streaming with a
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1873">
-and Markdown body from the branch diff and commit
+<text fill="#656d76" font-size="9" x="480" y="2940.3999999999996">
+non-streaming default so
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1886">
-history.
+<text fill="#656d76" font-size="9" x="480" y="2953.3999999999996">
+providers opt in one at a time
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1899">
-- Teach the generator to chunk oversized diffs,
+<text fill="#656d76" font-size="9" x="480" y="2966.3999999999996">
+- parse server-sent events in a small buffered
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1912">
-synthesize partial summaries, and render PR output
+<text fill="#656d76" font-size="9" x="480" y="2979.3999999999996">
+parser (src/ai/sse.rs)
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1925">
-with a dedicated prompt.
+<text fill="#656d76" font-size="9" x="480" y="2992.3999999999996">
+- stream the final commit-message request and
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1938">
-- Save PR drafts in history and render them
+<text fill="#656d76" font-size="9" x="480" y="3005.3999999999996">
+preview its first line
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1951">
-correctly alongside commit messages and reviews.
+<text fill="#656d76" font-size="9" x="480" y="3018.3999999999996">
+in the status spinner; chunk summaries stay
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1964">
-- Update docs, help text, and tests to cover
+<text fill="#656d76" font-size="9" x="480" y="3031.3999999999996">
+non-streaming
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1977">
-base-ref selection, editor-based editing, and
+<text fill="#656d76" font-size="9" x="480" y="3044.3999999999996">
+Co-Authored-By: Claude Opus 5.5
 </text>
-<text fill="#656d76" font-size="9" x="480" y="1990">
-provider overrides.
+<text fill="#656d76" font-size="9" x="480" y="3057.3999999999996">
+&lt;noreply@anthropic.com&gt;
 </text>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="1997"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="1997"/>
-<rect fill="#d1d9e0" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="1997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="1997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="1997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="1997"/>
-<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="1997"/>
-<rect fill="#1a7f37" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="576" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="588" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="600" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="612" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="624" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="636" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="648" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="660" y="1997"/>
-<rect fill="#bf8700" height="9" opacity="0.9" rx="2" ry="2" width="9" x="672" y="1997"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="684" y="1997"/>
-<rect fill="#cf222e" height="9" opacity="0.9" rx="2" ry="2" width="9" x="696" y="1997"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="480" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="492" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="504" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="516" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="528" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="540" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="552" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="564" y="3064.3999999999996"/>
+<rect fill="#0969da" height="9" opacity="0.9" rx="2" ry="2" width="9" x="576" y="3064.3999999999996"/>
+<rect fill="#1a7f37" height="9" opacity="0.9" rx="2" ry="2" width="9" x="588" y="3064.3999999999996"/>
 </g>
-<text fill="#656d76" font-size="10" font-weight="600" x="30" y="2038">
+<text fill="#656d76" font-size="10" font-weight="600" x="30" y="3105.3999999999996">
 Directories:
 </text>
-<rect fill="#8250df" height="10" rx="2" ry="2" width="10" x="110" y="2029"/>
-<text fill="#656d76" font-size="9" x="124" y="2038">
+<rect fill="#8250df" height="10" rx="2" ry="2" width="10" x="110" y="3096.3999999999996"/>
+<text fill="#656d76" font-size="9" x="124" y="3105.3999999999996">
+.cargo
+</text>
+<rect fill="#0550ae" height="10" rx="2" ry="2" width="10" x="174" y="3096.3999999999996"/>
+<text fill="#656d76" font-size="9" x="188" y="3105.3999999999996">
 .github
 </text>
-<rect fill="#0969da" height="10" rx="2" ry="2" width="10" x="180" y="2029"/>
-<text fill="#656d76" font-size="9" x="194" y="2038">
+<rect fill="#bf8700" height="10" rx="2" ry="2" width="10" x="244" y="3096.3999999999996"/>
+<text fill="#656d76" font-size="9" x="258" y="3105.3999999999996">
 docs
 </text>
-<rect fill="#1a7f37" height="10" rx="2" ry="2" width="10" x="232" y="2029"/>
-<text fill="#656d76" font-size="9" x="246" y="2038">
+<rect fill="#cf222e" height="10" rx="2" ry="2" width="10" x="296" y="3096.3999999999996"/>
+<text fill="#656d76" font-size="9" x="310" y="3105.3999999999996">
 prompts
 </text>
-<rect fill="#bf8700" height="10" rx="2" ry="2" width="10" x="302" y="2029"/>
-<text fill="#656d76" font-size="9" x="316" y="2038">
+<rect fill="#0969da" height="10" rx="2" ry="2" width="10" x="366" y="3096.3999999999996"/>
+<text fill="#656d76" font-size="9" x="380" y="3105.3999999999996">
 src
 </text>
-<rect fill="#cf222e" height="10" rx="2" ry="2" width="10" x="348" y="2029"/>
-<text fill="#656d76" font-size="9" x="362" y="2038">
+<rect fill="#1a7f37" height="10" rx="2" ry="2" width="10" x="412" y="3096.3999999999996"/>
+<text fill="#656d76" font-size="9" x="426" y="3105.3999999999996">
 tests
 </text>
 </svg>

@@ -1,4 +1,4 @@
-# aicommit
+# <img src="docs/brand/aic.svg" width="36" alt=""> aicommit
 
 A fast, opinionated CLI that generates Git commit messages and reviews staged diffs using AI. Written in Rust, installed as `aic`.
 

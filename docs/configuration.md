@@ -82,7 +82,7 @@ AIC_REPO_STYLE
 
 Most keys can also be changed from the terminal UI's settings screen (`,`), which writes to the same `~/.aicommit` file.
 
-`AIC_THEME` sets the terminal UI colours. `auto` (the default) picks `github-dark` or `github-light` from the terminal background (via `COLORFGBG`, falling back to dark). Any `aic map` theme name also works: `github-dark`, `github-light`, `classic-dark`, `classic-light`, `solarized-dark`, `solarized-light`, `monokai`, or `dracula`.
+`AIC_THEME` sets the terminal UI colours. `auto` (the default) picks `midnight` or `github-light` from the terminal background (via `COLORFGBG`, falling back to dark). Any `aic map` theme name also works: `midnight`, `github-dark`, `github-light`, `classic-dark`, `classic-light`, `solarized-dark`, `solarized-light`, `monokai`, or `dracula`.
 
 `AIC_ICONS` is `auto` (the default: Nerd Font icons that every Nerd Font has, when `AIC_REMOTE_ICON_STYLE` is `auto` or `nerd-font`), `nerd` (also the OpenAI and Claude logos, which need Nerd Fonts 3.5 or later), or `unicode` for terminals without a Nerd Font.
 

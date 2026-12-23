@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aic · Commit workspace concept</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10131e;--panel:#161b29;--line:#32394e;--muted:#99a6c1;--ink:#e4eafa;--mint:#66f5cf;--green:#85e99e;--red:#ff849c;--gold:#ffcb80;--purple:#c4a3ff;--blue:#80c5ff}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 0%,#18353e80,transparent 48%),radial-gradient(ellipse at 90% 100%,#36245288,transparent 48%),#080a11;color:var(--ink);font:clamp(13px,1.12vw,16px)/1.54 Menlo,Consolas,monospace}
+main{width:min(94vw,1240px);padding:2em 0}
+button,textarea{font:inherit;color:inherit;background:none;border:0;padding:0}
+button{cursor:pointer;text-align:left}
+button:hover{filter:brightness(1.28);text-decoration:underline}
+button:focus-visible{outline:2px solid var(--blue)}
+nav,header,footer,.row,.title,.bar,.actions,.meta{display:flex;align-items:center;gap:1.4ch}
+nav,.meta{font:500 13px system-ui;color:var(--muted);margin:0 4px;flex-wrap:wrap}
+nav{margin-bottom:18px}
+nav button{padding:6px 11px;border-radius:6px}
+nav button[aria-pressed=true]{background:#333d52;color:white}
+nav strong{letter-spacing:.16em;font-size:11px;color:#c4cde1}
+.meta{margin-top:16px}
+.end{margin-left:auto}
+#term{background:var(--bg);border:1px solid #40485c;border-radius:14px;box-shadow:0 22px 65px #0006;overflow:hidden}
+header,footer{padding:1em 2ch;background:var(--panel)}
+header{border-bottom:1px solid var(--line)}
+.logo{color:var(--mint);font-weight:bold;font-size:1.27em;letter-spacing:-.05em;display:flex;align-items:center;gap:.5ch}
+.logo i{font-style:normal;letter-spacing:-.23em;margin-right:.3ch}
+.logo i:before{content:"❯";color:#5584ae}
+.logo i:after{content:"❯";color:#64c4cc}
+small,.dim{font-size:inherit;color:var(--muted)}
+.mint{color:var(--mint)}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.purple{color:var(--purple)}.blue{color:var(--blue)}
+.work{display:grid;grid-template-columns:34% minmax(0,1fr);min-height:23em}
+aside{border-right:1px solid var(--line);padding-bottom:1em}
+.title{padding:.85em 2ch;font-weight:bold}
+aside .title{color:var(--mint)}
+.bar{padding:0 2ch 1em;gap:1ch}
+.meter{display:flex;gap:3px;flex:1}
+.meter i{height:.55em;background:#30384b;flex:1}
+.meter i.on{background:var(--mint)}
+.row{width:100%;padding:.32em 2ch;gap:1ch;border-left:3px solid transparent}
+.row.active{background:#193943;border-color:var(--mint);color:white}
+.row .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check{color:var(--mint);font-weight:bold}
+.indent{padding-left:5ch}
+.folder{margin:.55em 2ch .25em;color:var(--muted)}
+.diff{min-width:0}
+.hunk{background:#21233c;color:var(--purple);padding:.28em 2ch}
+pre{font:inherit;margin:0;overflow:auto;padding:.6em 0}
+.code{display:block;min-width:max-content}
+.num{display:inline-block;text-align:right;color:#8794ac;width:4ch;margin-right:1ch;user-select:none}
+.plus{background:#14332e}.minus{background:#3a202f}
+mark{background:#29604a;color:#bbffd0}
+.minus mark{background:#71334a;color:#ffd0db}
+.msg{border-top:1px solid #494061;background:#1c1b30;padding:1em 2ch 1.2em;min-height:9.4em}
+.msg .title{padding:0 0 .6em}
+.subject{font-weight:bold;color:#fff;overflow-wrap:anywhere}
+.body{color:#bdc5df;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;height:6em;display:block;outline:1px solid var(--mint);padding:.4em 1ch;background:var(--bg)}
+footer{border-top:1px solid var(--line);flex-wrap:wrap;gap:.7em 2ch}
+kbd{font:inherit;background:#30394f;border-radius:3px;padding:.12em .6ch;color:white}
+.primary{background:var(--mint);color:#092823;font-weight:bold;padding:.3em 1.4ch}
+.primary kbd{background:#103a35;color:var(--mint)}
+.center{display:grid;place-content:center;min-height:32.4em;padding:2em;overflow-wrap:anywhere}
+.center h2{color:var(--mint);margin:.5em 0}
+.center p{margin:.5em 0;max-width:65ch}
+.group{padding:.55em 2ch;border-top:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:1000px){.work{grid-template-columns:39% minmax(0,1fr)}.extra{display:none}}
+@media(max-width:800px){.work{display:block}aside{border:0;border-bottom:1px solid var(--line)}header,.title{flex-wrap:wrap;gap:.5em 1ch}.model{display:none}main{width:97vw;padding:1em 0}.row{padding-block:.5em}footer{position:sticky;bottom:0;gap:.7em 1ch}#term{overflow:clip}.center{padding:1em;min-height:22em}nav{gap:3px}.meta{gap:5px}.primary{margin-left:0}pre{max-height:17em}}
+</style>
+<main>
+<nav><strong>INTERACTIVE CONCEPT</strong><span class="end"></span>
+<button data-scene="empty">Nothing staged</button><button data-scene="ready">Review</button><button data-scene="stale">Outdated</button><button data-scene="split">Split</button><button data-scene="result">Result</button><button data-scene="ready" id="reset">↻ Reset</button></nav>
+<div id="term"></div>
+<div class="meta"><span>Keyboard + mouse · Sample repository · No Git or AI calls</span><span class="end">Try Space to change what goes into the commit.</span></div>
+</main>
+<script>
+const term = document.querySelector('#term')
+const files = [
+  ['cache.rs','get',42,[
+    ' pub fn get(&self, key: &str) -> Option<Value> {',
+    '     let entry = self.entries.get(key)?;',
+    ' ',
+    '-    Some(entry.value.to_owned())',
+    '+    if entry.is_expired() {',
+    '+        return None;',
+    '+    }',
+    '+',
+    '+    Some(entry.value.clone())',
+    ' }']],
+  ['cache.rs','is_expired',81,[
+    ' impl Entry {','+    fn is_expired(&self) -> bool {','+        Instant::now() >= self.expires_at','+    }','+','     fn size(&self) -> usize {','         self.value.len()','     }',' }']],
+  ['lib.rs','default_ttl',17,[' pub fn default_ttl() -> Duration {','-    Duration::from_secs(600)','+    Duration::from_secs(300)',' }']],
+  ['cache_test.rs','expired_entry',52,['+#[test]','+fn expired_entry() {','+    let cache = expired_cache();','+    assert!(cache.get("token").is_none());','+}']],
+  ['README.md','Usage',23,[' ## Usage','+','+Expired entries are treated as cache misses.','+The default lifetime is five minutes.']]
+]
+const paths=['src/','src/','src/','tests/','']
+const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const span = (cls,s) => '<span class="'+cls+'">'+s+'</span>'
+const key = (id,label,primary=false,k=id) => '<button data-key="'+id+'" class="'+(primary?'primary end':'')+'"><kbd>'+k+'</kbd> '+label+'</button>'
+const count = (rows,c) => rows.filter(r=>r[0]===c).length
+function stats(ids){
+  const rows=ids.flatMap(i=>files[i][3])
+  return span('green','+'+count(rows,'+'))+' '+span('red','−'+count(rows,'-'))
+}
+let splitResult, staged, selected, mode, message, stale, editing, groups, pushed, help, timer, scene
+const included = () => files.map((_,i)=>i).filter(i=>staged[i])
+const fileCount = ids => new Set(ids.map(i=>files[i][0])).size
+function draft(ids){
+  const changes=['Treat expired entries as cache misses','Check entry expiry against the current time','Reduce the default TTL to five minutes','Test reads of expired entries','Document cache expiry and default TTL']
+  const type=['fix','feat','perf','test','docs'][ids[0]]
+  const title=ids[0]===0?'skip expired entries on lookup':changes[ids[0]].toLowerCase()
+  return type+'(cache): '+title+'\n'+ids.filter(i=>i!==1||!ids.includes(0)).map(i=>'• '+changes[i]).join('\n')
+}
+function reset(name){
+  clearTimeout(timer)
+  scene=name
+  staged=[true,true,false,true,false]
+  selected=0
+  mode='review'
+  splitResult=stale=editing=pushed=help=false
+  message=draft(included())
+  if(name==='empty'){staged.fill(false);message=''}
+  if(name==='stale'){staged[2]=stale=true;selected=2}
+  if(name==='split') split()
+  if(name==='result') mode='result'
+  render()
+}
+function diff(){
+  const [file,fn,start,rows]=files[selected]
+  let old=start, next=start+(selected===1?4:0)
+  const lines=rows.map(row=>{
+    const sign=row[0], add=sign==='+', del=sign==='-'
+    let code=escapeText(row.slice(1)).replace(/\b(pub|fn|let|if|return|impl|self)\b/g,'<span class="purple">$1</span>')
+      .replace(/\b(Option|Value|Some|None|Entry|Instant|Duration)\b/g,'<span class="gold">$1</span>')
+      .replace(/(\w+)(?=\()/g,'<span class="blue">$1</span>')
+    if(add||del) code=code.replace(/is_expired|to_owned|clone|600|300/g,'<mark>$&</mark>')
+    return span('code '+(add?'plus':del?'minus':''),span('num',add?'':old++)+span('num',del?'':next++)+' '+span(add?'green':'red',sign)+' '+code+'  ')
+  }).join('')
+  return '<section class="diff"><div class="title">'+paths[selected]+file+span('end dim','Hunk '+(selected===1?2:1)+'/'+(selected<2?2:1))+stats([selected])+'</div><div class="hunk">@@ -'+start+','+(rows.length-count(rows,'+'))+' +'+(next-rows.length+count(rows,'-'))+','+(rows.length-count(rows,'-'))+' @@ '+fn+'</div><pre>'+lines+'</pre></section>'
+}
+function row(i,splitMode=false){
+  const [file,fn]=files[i]
+  const box = ids => '<button aria-label="Toggle '+(ids.length>1?file:fn)+'" data-toggle="'+ids.join(',')+'">'+span(ids.some(j=>staged[j])?'check':'dim',ids.every(j=>staged[j])?'[✓]':ids.some(j=>staged[j])?'[−]':'[ ]')+'</button>'
+  let prefix=''
+  if(!splitMode){
+    if(i===0||i===3)prefix='<div class="folder">┌ '+paths[i]+'</div>'
+    if(i===0)prefix+='<div class="row">'+box([0,1])+'<button class="name" data-select="0">cache.rs</button>'+span('dim','2 hunks')+'</div>'
+    if(i===4)prefix='<div class="folder">└ ./</div>'
+  }
+  const label=splitMode?file+(i<2?' · '+fn:''):i<2?fn+'()':file
+  return prefix+'<div class="row '+(selected===i?'active ':'')+(!splitMode&&i<2?'indent':'')+'">'+(splitMode?'':box([i]))+'<button class="name" data-select="'+i+'">'+label+'</button>'+stats([i])+'</div>'
+}
+function messagePanel(value,status){
+  const [subject,...body]=value.split('\n')
+  return '<section class="msg"><div class="title">'+span('purple','✦ Commit message')+status+span('end dim',Array.from(subject).length+'/72')+'</div>'+(editing?'<textarea aria-label="Commit message">'+escapeText(value)+'</textarea>':value?'<div class="subject">'+escapeText(subject)+'</div><div class="body">'+escapeText(body.join('\n'))+'</div>':'<div class="dim">Stage a change with Space to draft a message.</div>')+'</section>'
+}
+function split(){
+  mode='split'
+  const ids=included()
+  const cut=ids.findIndex(i=>i>=2)
+  const at=cut>0?cut:ids.length-1
+  groups=[ids.slice(0,at),ids.slice(at)].map(ids=>({ids,text:draft(ids)}))
+  selected=ids[0]
+}
+const current=()=>groups.find(g=>g.ids.includes(selected))
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.id!=='reset'&&scene===b.dataset.scene))
+  const ids=included(), n=fileCount(ids), total=n+' file'+(n===1?'':'s')
+  let content, actions
+  const header='<header><span class="logo"><i></i>aic</span>'+span('dim','│')+'<b>orbit</b>'+span('mint','⑂ fix/cache-expiry')+span('end model',span('gold','✻')+' Claude Sonnet')+'</header>'
+  if(help){
+    content='<section class="center"><h2>Keyboard shortcuts</h2><p>↑ ↓ or j k   ·   Select a hunk</p><p>Space   ·   Stage or unstage the selection</p><p>a / u   ·   Stage all / unstage all</p><p>g / e   ·   Regenerate / edit the message</p><p>s   ·   Split two or more staged hunks</p><p>c   ·   Commit a reviewed message</p><p>Click a name to inspect it. Only the checkbox changes staging. [−] means partly staged.</p></section>'
+    actions=key('esc','Back',true)
+  } else if(mode==='result'){
+    const commits=splitResult?groups.map(g=>g.text):[message]
+    content='<section class="center"><h2>✓ '+commits.length+' local commit'+(commits.length===1?'':'s')+' created</h2><p>'+total+' · '+stats(ids)+'</p>'+commits.map((s,i)=>'<p>'+span('gold',['a7d1032','be4612a'][i])+' '+escapeText(s.split('\n')[0])+'</p>').join('')+'<p class="dim">'+(files.length-ids.length)+(ids.length===4?' unstaged hunk remains':' unstaged hunks remain')+' in your working tree.</p><p class="mint">'+(pushed?'✓ Pushed to origin/fix/cache-expiry':'Push fix/cache-expiry to origin?')+'</p></section>'
+    actions=pushed?key('enter','Restart demo',true):key('s','Keep local')+key('enter','Push to origin',true)
+  } else if(mode==='local'){
+    content='<section class="center"><h2>✓ Kept locally</h2><p>Your branch has not been pushed.</p></section>'
+    actions=key('enter','Restart demo',true)
+  } else if(mode==='split'){
+    content='<div class="work"><aside><div class="title">Split into 2 commits</div>'+groups.map((g,i)=>'<div class="group">'+span(g===current()?'mint':'dim','0'+(i+1)+' · '+g.ids.length+(g.ids.length===1?' hunk':' hunks'))+'<br>'+escapeText(g.text.split('\n')[0])+'</div>'+g.ids.map(j=>row(j,true)).join('')).join('')+'</aside>'+diff()+'</div>'+messagePanel(current().text,current().stale?span('gold','! Hunks changed · Review your edit'):span('mint','Commit '+(groups.indexOf(current())+1)+' of 2'))
+    actions=key('down','Select',false,'↑↓')+key('tab','Group')+(current().ids.length>1?key(current()===groups[0]?'right':'left','Move hunk',false,current()===groups[0]?'→':'←'):'')+key('e','Edit')+key('esc','Back')+(groups.some(g=>g.stale)?(current().stale?key('e','Review edit',true):key('tab','Review other edit',true)):key('enter','Commit both',true))
+  } else {
+    const writing=mode==='writing'
+    const status=!ids.length?'':writing?span('purple','⠹ Writing…'):stale?span('gold','! Staging changed · Edit or regenerate'):message?span('mint','✓ Ready'):''
+    content='<div class="work"><aside><div class="title">Changes'+span('end dim',total+' staged')+'</div><div class="bar"><div class="meter">'+staged.map(on=>'<i class="'+(on?'on':'')+'"></i>').join('')+'</div>'+span('dim',ids.length+'/5 hunks')+stats(ids)+'</div>'+files.map((_,i)=>row(i)).join('')+'</aside>'+diff()+'</div>'+messagePanel(!ids.length?'':writing?'Drafting from '+ids.length+(ids.length===1?' staged hunk…':' staged hunks…'):message,status)
+    actions=writing?key('esc','Cancel'):key('down','Select',false,'↑↓')+key('space',(staged[selected]?'Unstage':'Stage')+(selected<2?' hunk':' file'))+(ids.length?key('e','Edit')+(stale?'':key('g',message?'Regenerate':'Generate'))+(ids.length>1?key('s','Split'):''):'')+key('?','Help')+(!ids.length?key('a','Stage all',true):stale?key('g','Regenerate',true):message?key('c','Commit '+total,true):'')
+  }
+  if(editing) actions=key('esc','Discard edits')+key('save','Save message',true,'Ctrl S')
+  term.innerHTML=header+content+'<footer>'+actions+'</footer>'
+  const editor=term.querySelector('textarea')
+  if(editor){
+    editor.focus()
+    editor.oninput=()=>term.querySelector('.msg .end').textContent=Array.from(editor.value.split('\n')[0]).length+'/72'
+  }
+}
+function generate(){
+  mode='writing'
+  timer=setTimeout(()=>{message=draft(included());mode='review';stale=false;scene='ready';render()},1100)
+}
+function toggle(ids,on=!ids.every(i=>staged[i])){
+  if(!ids.some(i=>staged[i]!==on))return
+  ids.forEach(i=>staged[i]=on)
+  if(!included().length){stale=!!message;scene='empty'}
+  else if(message){stale=true;scene='stale'}
+  else generate()
+  render()
+}
+function act(k){
+  if(help){if(k==='esc'||k==='?')help=false}
+  else if(editing){
+    if(k==='save'){
+      const value=term.querySelector('textarea').value.trim()
+      if(!value){term.querySelector('textarea').focus();return}
+      if(mode==='split'){current().text=value;current().manual=true;current().stale=false}
+      else {message=value;stale=false;scene='ready'}
+    }else if(k!=='esc')return
+    editing=false
+  }else if(mode==='writing'){
+    if(k!=='esc')return
+    clearTimeout(timer);mode='review';scene=stale?'stale':'ready'
+  }else if(mode==='result'||mode==='local'){
+    if(k==='enter'||k==='p'){
+      if(pushed||mode==='local')return reset('ready')
+      pushed=true
+    }else if(!pushed&&(k==='s'||k==='esc'))mode='local'
+  }else if(['up','down','j','k'].includes(k)){
+    const list=mode==='split'?groups.flatMap(g=>g.ids):files.map((_,i)=>i)
+    selected=list[(list.indexOf(selected)+(['up','k'].includes(k)?-1:1)+list.length)%list.length]
+  }else if(k==='e'&&included().length)editing=true
+  else if(mode==='split'){
+    const from=current(),to=groups.find(g=>g!==from)
+    if(k==='esc'){mode='review';scene=stale?'stale':'ready'}
+    if(k==='enter'&&!groups.some(g=>g.stale)){mode='result';splitResult=true;scene='result'}
+    if(k==='tab')selected=to.ids[0]
+    if(k===(from===groups[0]?'right':'left')&&from.ids.length>1){
+      from.ids=from.ids.filter(i=>i!==selected)
+      to.ids.push(selected);to.ids.sort()
+      for(const g of groups){if(g.manual)g.stale=true;else g.text=draft(g.ids)}
+    }
+  }else if(k==='space')return toggle([selected])
+  else if(k==='a'||k==='u')return toggle(files.map((_,i)=>i),k==='a')
+  else if(k==='?')help=true
+  else if(k==='g'&&included().length)generate()
+  else if(k==='s'&&included().length>1){split();scene='split'}
+  else if(k==='c'&&included().length&&message&&!stale){mode='result';scene='result'}
+  render()
+}
+document.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if(d.scene){b.blur();return reset(d.scene)}
+  if(d.key)return act(d.key)
+  if(editing||mode==='writing')return
+  if(d.select!==undefined){selected=Number(d.select);render()}
+  if(d.toggle)toggle(d.toggle.split(',').map(Number))
+}
+document.onkeydown=e=>{
+  if(e.altKey||e.metaKey)return
+  const k=({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Escape:'esc',Enter:'enter',Tab:'tab',' ':'space'})[e.key]||e.key
+  if(e.ctrlKey&&k==='s'&&editing){e.preventDefault();return act('save')}
+  if(e.ctrlKey||editing&&k!=='esc'||k==='tab'&&(mode!=='split'||e.target.tagName==='BUTTON'))return
+  if(e.target.tagName==='BUTTON'&&['enter','space'].includes(k)&&e.target.matches(':focus-visible'))return
+  if(!['up','down','left','right','esc','enter','tab','space','a','u','e','g','s','c','?','p','j','k'].includes(k))return
+  e.preventDefault();act(k)
+}
+reset('ready')
+</script>
+</html>

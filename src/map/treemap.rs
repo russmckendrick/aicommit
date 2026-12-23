@@ -5,7 +5,7 @@ use svg::Document;
 use super::{
     palette::directory_colour,
     svg_util::{
-        group, new_document, rect, rounded_rect, subtitle_text, text, title_text, truncate_to_width,
+        group, map_document, rounded_rect, subtitle_text, text, title_text, truncate_to_width,
     },
     theme::Theme,
 };
@@ -93,24 +93,21 @@ fn collapse_single_children(node: &mut TreeNode) {
 /// Render the tree as an SVG treemap.
 pub fn render(tree: &TreeNode, label: Option<&str>, theme: &Theme) -> Document {
     let padding = 40.0;
-    let header_height = 60.0;
+    let header_height = 80.0;
     let map_width = 960.0;
     let map_height = 540.0;
     let total_width = map_width + padding * 2.0;
     let total_height = map_height + header_height + padding * 2.0;
 
-    let mut doc = new_document(total_width, total_height);
-
-    // Background
-    doc = doc.add(rect(0.0, 0.0, total_width, total_height, &theme.background));
+    let mut doc = map_document(total_width, total_height, padding, "aic map tree", theme);
 
     // Title
     let title = label.unwrap_or("Codebase Treemap");
-    doc = doc.add(title_text(padding, padding + 20.0, title, theme));
+    doc = doc.add(title_text(padding + 60.0, padding + 20.0, title, theme));
     let file_count = count_leaves(tree);
     let total_lines = tree.total_size() as usize;
     doc = doc.add(subtitle_text(
-        padding,
+        padding + 60.0,
         padding + 38.0,
         &format!("{file_count} files, {total_lines} lines"),
         theme,
@@ -162,8 +159,9 @@ fn render_node(
                 base_colour,
                 3.0,
             )
-            .set("opacity", 0.85)
-            .set("stroke", theme.surface.as_str())
+            .set("fill-opacity", 0.24)
+            .set("stroke", base_colour)
+            .set("stroke-opacity", 0.68)
             .set("stroke-width", 1),
         );
         if w > 30.0 && h > 14.0 {
